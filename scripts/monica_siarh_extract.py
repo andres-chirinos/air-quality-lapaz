@@ -46,7 +46,7 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:149.0) Gecko/20100101 Firefox/149.0"
 }
 
-BASE_URL = "https://monica.siarh.gob.bo/v1/api"
+BASE_URL = "https://monica.planificacion.gob.bo/v1/api"
 
 
 def fetch_data(url, method='GET', retries=5, base_delay=2.0):
