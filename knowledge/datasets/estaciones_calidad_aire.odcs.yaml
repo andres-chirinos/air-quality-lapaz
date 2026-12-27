@@ -1,0 +1,123 @@
+apiVersion: v3.0.2
+kind: DataContract
+id: urn:calidad-aire-bo:contract:estaciones_calidad_aire
+version: "1.0.0"
+status: active
+name: estaciones_calidad_aire
+domain: calidad-aire
+description:
+  purpose: Catálogo consolidado y desambiguado de estaciones activas e históricas en 12 ciudades y 9 departamentos
+    de Bolivia.
+  usage: Tabla analítica Catálogo Canónico de Estaciones de Monitoreo de Calidad del Aire del paquete
+    abierto calidad-aire-bo (TLP:CLEAR, CC-BY-4.0).
+schema:
+- name: estaciones_calidad_aire
+  logicalType: object
+  physicalType: table
+  physicalName: data/estaciones_calidad_aire.csv
+  properties:
+  - name: estacion_id
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Identificador canónico único de la estación.
+  - name: estacion_nombre
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre legible y desambiguado de la estación.
+  - name: lugar_nombre_crudo
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Etiqueta geográfica original reportada por la red fuente.
+  - name: codigo_ine_depto
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código departamental INE-DPA de 2 dígitos.
+  - name: departamento
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre oficial del departamento según INE-DPA.
+  - name: codigo_ine_muni
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código municipal INE-DPA de 6 dígitos (DDPPMM).
+  - name: ciudad
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Ciudad o municipio donde opera la estación.
+  - name: latitude
+    logicalType: number
+    physicalType: DOUBLE
+    required: true
+    description: Latitud WGS84 de referencia de la estación.
+  - name: longitude
+    logicalType: number
+    physicalType: DOUBLE
+    required: true
+    description: Longitud WGS84 de referencia de la estación.
+  - name: fuente_codigo
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código canónico de la red institucional operadora.
+  - name: fuente
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre institucional normalizado de la red operadora.
+  - name: frecuencia_medicion
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Cadencia nominal de medición (horaria o diaria).
+  - name: tiene_hora
+    logicalType: boolean
+    physicalType: BOOLEAN
+    required: true
+    description: Indica si la estación reporta resolución horaria.
+  - name: fecha_inicio
+    logicalType: date
+    physicalType: DATE
+    required: true
+    description: Fecha más antigua observada en mediciones reconciliadas.
+  - name: fecha_fin
+    logicalType: date
+    physicalType: DATE
+    required: true
+    description: Fecha más reciente observada en mediciones reconciliadas.
+  - name: registros_totales
+    logicalType: integer
+    physicalType: BIGINT
+    required: true
+    description: Total de registros no cuarentenados de la estación.
+  - name: registros_validos
+    logicalType: integer
+    physicalType: BIGINT
+    required: true
+    description: Total de registros con es_valido igual a true.
+  - name: registros_insuficientes
+    logicalType: integer
+    physicalType: BIGINT
+    required: true
+    description: Total de registros marcados como registros_insuficientes.
+  - name: registros_cuarentena
+    logicalType: integer
+    physicalType: BIGINT
+    required: true
+    description: Total de registros derivados a mediciones_cuarentena.
+  - name: ica_promedio_valido
+    logicalType: number
+    physicalType: DOUBLE
+    required: true
+    description: Promedio aritmético de valor_ica calculado exclusivamente sobre registros válidos.
+  - name: ica_maximo_valido
+    logicalType: number
+    physicalType: DOUBLE
+    required: true
+    description: Valor máximo de valor_ica registrado exclusivamente en filas válidas.

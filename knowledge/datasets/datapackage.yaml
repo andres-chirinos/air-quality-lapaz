@@ -1,0 +1,34 @@
+$schema: https://datapackage.org/profiles/2.0/datapackage.json
+name: calidad-aire-bo-datasets
+title: Conjuntos de datos de Calidad del Aire en Bolivia (ICA)
+description: Recursos tabulares reconciliados de mediciones ICA, catálogo de estaciones y cuarentena de
+  calidad.
+licenses:
+- name: CC-BY-4.0
+  path: https://creativecommons.org/licenses/by/4.0/
+  title: Creative Commons Attribution 4.0 International
+resources:
+- name: mediciones_calidad_aire
+  path: data/mediciones_calidad_aire.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 11444053
+  hash: sha256:34b39c55904e3347342d83cef91c6356bdf1d02c35a000844ce8e6eecf00bfc3
+  schema: mediciones_calidad_aire.schema.json
+- name: estaciones_calidad_aire
+  path: data/estaciones_calidad_aire.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 4253
+  hash: sha256:d6fb68a8cb722f889ec8eb7b9d8d578d6a3c15404e3a99a3875f11397998e536
+  schema: estaciones_calidad_aire.schema.json
+- name: mediciones_cuarentena
+  path: data/mediciones_cuarentena.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 3122
+  hash: sha256:640a24c31be5065d5be49dcdd78e68b058dd1fb1a555d4f14014c81a3db9c263
+  schema: mediciones_cuarentena.schema.json

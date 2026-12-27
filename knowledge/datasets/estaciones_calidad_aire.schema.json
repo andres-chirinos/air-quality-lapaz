@@ -1,0 +1,193 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "primaryKey": "estacion_id",
+  "missingValues": [
+    ""
+  ],
+  "fields": [
+    {
+      "name": "estacion_id",
+      "type": "string",
+      "description": "Identificador canónico único de la estación.",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "estacion_nombre",
+      "type": "string",
+      "description": "Nombre legible y desambiguado de la estación.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "lugar_nombre_crudo",
+      "type": "string",
+      "description": "Etiqueta geográfica original reportada por la red fuente.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "codigo_ine_depto",
+      "type": "string",
+      "description": "Código departamental INE-DPA de 2 dígitos.",
+      "constraints": {
+        "required": true,
+        "pattern": "^0[1-9]$"
+      }
+    },
+    {
+      "name": "departamento",
+      "type": "string",
+      "description": "Nombre oficial del departamento según INE-DPA.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "codigo_ine_muni",
+      "type": "string",
+      "description": "Código municipal INE-DPA de 6 dígitos (DDPPMM).",
+      "constraints": {
+        "required": true,
+        "pattern": "^[0-9]{6}$"
+      }
+    },
+    {
+      "name": "ciudad",
+      "type": "string",
+      "description": "Ciudad o municipio donde opera la estación.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "latitude",
+      "type": "number",
+      "description": "Latitud WGS84 de referencia de la estación.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "longitude",
+      "type": "number",
+      "description": "Longitud WGS84 de referencia de la estación.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fuente_codigo",
+      "type": "string",
+      "description": "Código canónico de la red institucional operadora.",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "gamlp_lapaz",
+          "monica_siarh_mmaya",
+          "monica_potosi"
+        ]
+      }
+    },
+    {
+      "name": "fuente",
+      "type": "string",
+      "description": "Nombre institucional normalizado de la red operadora.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "frecuencia_medicion",
+      "type": "string",
+      "description": "Cadencia nominal de medición (horaria o diaria).",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "horaria",
+          "diaria"
+        ]
+      }
+    },
+    {
+      "name": "tiene_hora",
+      "type": "boolean",
+      "description": "Indica si la estación reporta resolución horaria.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fecha_inicio",
+      "type": "date",
+      "description": "Fecha más antigua observada en mediciones reconciliadas.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fecha_fin",
+      "type": "date",
+      "description": "Fecha más reciente observada en mediciones reconciliadas.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "registros_totales",
+      "type": "integer",
+      "description": "Total de registros no cuarentenados de la estación.",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "registros_validos",
+      "type": "integer",
+      "description": "Total de registros con es_valido igual a true.",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "registros_insuficientes",
+      "type": "integer",
+      "description": "Total de registros marcados como registros_insuficientes.",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "registros_cuarentena",
+      "type": "integer",
+      "description": "Total de registros derivados a mediciones_cuarentena.",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "ica_promedio_valido",
+      "type": "number",
+      "description": "Promedio aritmético de valor_ica calculado exclusivamente sobre registros válidos.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "ica_maximo_valido",
+      "type": "number",
+      "description": "Valor máximo de valor_ica registrado exclusivamente en filas válidas.",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

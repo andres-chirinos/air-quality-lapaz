@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/banderas_calidad",
+  "resources": [
+    {
+      "id": "banderas_calidad_csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/data/banderas_calidad.csv",
+      "contract_ref": "classifications/banderas_calidad.schema.json",
+      "connector_id": "duckdb-csv",
+      "capabilities": [
+        "csv-read",
+        "sql-query"
+      ],
+      "max_bytes_hint": 4096
+    }
+  ]
+}

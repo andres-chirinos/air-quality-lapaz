@@ -1,0 +1,33 @@
+$schema: https://datapackage.org/profiles/2.0/datapackage.json
+name: calidad-aire-bo-classifications
+title: Clasificaciones de Calidad del Aire en Bolivia
+description: Taxonomías controladas de niveles ICA, banderas de calidad/cuarentena y redes de monitoreo.
+licenses:
+- name: CC-BY-4.0
+  path: https://creativecommons.org/licenses/by/4.0/
+  title: Creative Commons Attribution 4.0 International
+resources:
+- name: niveles_ica
+  path: data/niveles_ica.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 959
+  hash: sha256:a43c3a8d11663f0b1cda09ae633de034a494084744fd47f1d9eb0e99386a37cc
+  schema: niveles_ica.schema.json
+- name: banderas_calidad
+  path: data/banderas_calidad.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 1182
+  hash: sha256:f19b46a3031f0daf7bce071ac390c8d42913fe8f8f4eda905d9d360d717b44b0
+  schema: banderas_calidad.schema.json
+- name: redes_monitoreo
+  path: data/redes_monitoreo.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 878
+  hash: sha256:1d26455c9a88885ae7607c5796eff3b1ac18f581ae09d97c60b31451a3dff6ea
+  schema: redes_monitoreo.schema.json

@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "crosswalks/municipios_a_ine_dpa",
+  "resources": [
+    {
+      "id": "municipios_a_ine_dpa_csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "crosswalks/data/municipios_a_ine_dpa.csv",
+      "contract_ref": "crosswalks/municipios_a_ine_dpa.schema.json",
+      "connector_id": "duckdb-csv",
+      "capabilities": [
+        "csv-read",
+        "sql-query"
+      ],
+      "max_bytes_hint": 5216
+    }
+  ]
+}

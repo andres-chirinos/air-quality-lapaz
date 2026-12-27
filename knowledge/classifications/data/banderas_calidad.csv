@@ -1,0 +1,7 @@
+code,label,parent_code,ambito,incluido_en_metricas,valid_from,valid_to,notes
+valido,Registro válido,,mediciones,true,2014-01-01,,"Medición con fecha válida, valor ICA dentro del rango (0, 500] y sin alerta de registros insuficientes."
+registros_insuficientes,Registros insuficientes en estación,,mediciones,false,2014-01-01,,Fila preservada con observación de fuente indicando cantidad insuficiente de registros válidos; excluida por defecto de promedios y máximos.
+valor_ica_no_positivo,Cuarentena: valor ICA menor o igual a cero,,cuarentena,false,2014-01-01,,Registro derivado a cuarentena por presentar valor_ica <= 0.
+valor_ica_mayor_500,Cuarentena: valor ICA superior a 500,,cuarentena,false,2014-01-01,,Registro derivado a cuarentena por exceder el límite superior de la escala estándar ICA (500).
+valor_ica_no_numerico,Cuarentena: valor ICA no numérico o nulo,,cuarentena,false,2014-01-01,,"Registro derivado a cuarentena por valor_ica vacío, nulo o no interpretable como número finito."
+fecha_invalida_o_nula,Cuarentena: fecha inválida o nula,,cuarentena,false,2014-01-01,,Registro derivado a cuarentena por ausencia o formato inválido de fecha_hora_registro.

@@ -1,0 +1,4 @@
+code,label,parent_code,frecuencia_medicion,institucion,portal_uri,valid_from,valid_to,notes
+gamlp_lapaz,Sistema de Calidad de Aire de la Ciudad de La Paz (GAMLP),,horaria,Gobierno Autónomo Municipal de La Paz (GAMLP),https://lapaz.bo/,2025-06-01,,Estaciones municipales de monitoreo continuo en el municipio de La Paz (Garaje Municipal y Hospital Los Pinos).
+monica_siarh_mmaya,Sistema de Información Ambiental y de Recursos Hídricos — MMAyA,,diaria,Ministerio de Medio Ambiente y Agua (MMAyA),https://monica.siarh.gob.bo/,2016-01-01,,Red Nacional de Monitoreo de Calidad del Aire (Red MoniCA) consolidada vía SIARH en 12 ciudades de los 9 departamentos.
+monica_potosi,Red MoniCA — Potosí,,diaria,Red MoniCA Potosí,http://redmonica.potosi.bo/,2014-03-01,,"Red de monitoreo local de calidad del aire de Potosí (estaciones Normal Eduardo Avaroa y UATF, usando ica50)."

@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-27T01:02:40Z",
+  "concept_id": "crosswalks/departamentos_a_ine_dpa",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 1461,
+        "checks": [
+          {
+            "affected_count": 0,
+            "rule_id": "crosswalk-integrity",
+            "severity": "info",
+            "status": "pass"
+          }
+        ],
+        "profiled_at": "2026-12-27T01:02:40Z",
+        "row_count": 10
+      },
+      "target_ref": "crosswalks/data/departamentos_a_ine_dpa.csv",
+      "target_sha256": "d08a95cbba3bb73db881d4738ea1524c4a6e1fb89227098e37916c94a4b3a74c"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

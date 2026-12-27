@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "crosswalks/departamentos_a_ine_dpa",
+  "authoritative": false,
+  "access_tier_hint": "L0",
+  "client_guardrails": {
+    "allow_external_llm_context": true,
+    "has_personal_data": false
+  }
+}

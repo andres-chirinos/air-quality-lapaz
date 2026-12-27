@@ -1,0 +1,80 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "missingValues": [
+    ""
+  ],
+  "fields": [
+    {
+      "name": "source_code",
+      "type": "string",
+      "description": "Nombre de departamento o código de cuarentena territorial en el paquete.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "target_code",
+      "type": "string",
+      "description": "Código departamental INE-DPA de 2 dígitos (01 a 09); vacío para cardinalidad 1:0.",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "valid_from",
+      "type": "date",
+      "description": "Inicio inclusivo del intervalo de validez [valid_from, valid_to).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valid_to",
+      "type": "date",
+      "description": "Fin exclusivo del intervalo de validez (vacío para vigencia abierta).",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "cardinality",
+      "type": "string",
+      "description": "Cardinalidad XKOS del mapeo (1:1, N:1 o 1:0).",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "1:1",
+          "1:N",
+          "N:1",
+          "M:N",
+          "1:0",
+          "0:1"
+        ]
+      }
+    },
+    {
+      "name": "rule_ref",
+      "type": "string",
+      "description": "Ruta en el paquete hacia el concepto Rule que justifica la correspondencia.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "target_label",
+      "type": "string",
+      "description": "Nombre oficial de referencia de la entidad destino.",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "description": "Nota operativa de conciliación.",
+      "constraints": {
+        "required": false
+      }
+    }
+  ]
+}

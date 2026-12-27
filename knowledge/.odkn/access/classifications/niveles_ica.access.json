@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/niveles_ica",
+  "resources": [
+    {
+      "id": "niveles_ica_csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/data/niveles_ica.csv",
+      "contract_ref": "classifications/niveles_ica.schema.json",
+      "connector_id": "duckdb-csv",
+      "capabilities": [
+        "csv-read",
+        "sql-query"
+      ],
+      "max_bytes_hint": 4096
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T01:02:40Z",
+  "concept_id": "classifications/redes_monitoreo",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 878,
+        "profiled_at": "2026-12-27T01:02:40Z",
+        "row_count": 3
+      },
+      "target_ref": "classifications/data/redes_monitoreo.csv",
+      "target_sha256": "1d26455c9a88885ae7607c5796eff3b1ac18f581ae09d97c60b31451a3dff6ea"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

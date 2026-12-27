@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T01:02:40Z",
+  "concept_id": "datasets/mediciones_cuarentena",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 3122,
+        "profiled_at": "2026-12-27T01:02:40Z",
+        "row_count": 9
+      },
+      "target_ref": "datasets/data/mediciones_cuarentena.csv",
+      "target_sha256": "640a24c31be5065d5be49dcdd78e68b058dd1fb1a555d4f14014c81a3db9c263"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

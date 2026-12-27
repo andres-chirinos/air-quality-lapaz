@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T01:02:40Z",
+  "concept_id": "datasets/mediciones_calidad_aire",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 11444053,
+        "profiled_at": "2026-12-27T01:02:40Z",
+        "row_count": 32826
+      },
+      "target_ref": "datasets/data/mediciones_calidad_aire.csv",
+      "target_sha256": "34b39c55904e3347342d83cef91c6356bdf1d02c35a000844ce8e6eecf00bfc3"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}
