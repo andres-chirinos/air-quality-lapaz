@@ -1,0 +1,11 @@
+source_code,target_code,valid_from,valid_to,cardinality,rule_ref,target_label,notes
+Chuquisaca,01,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Chuquisaca,Correspondencia exacta hacia ine-dpa:departamentos (CHQ).
+La Paz,02,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,La Paz,Correspondencia exacta hacia ine-dpa:departamentos (LPZ).
+Cochabamba,03,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Cochabamba,Correspondencia exacta hacia ine-dpa:departamentos (CBB).
+Oruro,04,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Oruro,Correspondencia exacta hacia ine-dpa:departamentos (ORU).
+Potosí,05,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Potosí,Correspondencia exacta hacia ine-dpa:departamentos (PTS).
+Tarija,06,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Tarija,Correspondencia exacta hacia ine-dpa:departamentos (TJA).
+Santa Cruz,07,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Santa Cruz,Correspondencia exacta hacia ine-dpa:departamentos (SCZ).
+Beni,08,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Beni,Correspondencia exacta hacia ine-dpa:departamentos (BEN).
+Pando,09,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Pando,Correspondencia exacta hacia ine-dpa:departamentos (PND).
+SIN_ASIGNACION_TERRITORIAL,,2014-01-01,,1:0,/rules/validacion_ica_y_cuarentena.md,,Categoría explícita de cuarentena territorial sin descarte silencioso para registros sin departamento asignable.

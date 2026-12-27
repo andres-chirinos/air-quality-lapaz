@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/mediciones_calidad_aire",
+  "resources": [
+    {
+      "id": "mediciones_calidad_aire_csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/data/mediciones_calidad_aire.csv",
+      "contract_ref": "datasets/mediciones_calidad_aire.schema.json",
+      "connector_id": "duckdb-csv",
+      "capabilities": [
+        "csv-read",
+        "sql-query"
+      ],
+      "max_bytes_hint": 22888106
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+apiVersion: v3.0.2
+kind: DataContract
+id: urn:calidad-aire-bo:contract:mediciones_cuarentena
+version: "1.0.0"
+status: active
+name: mediciones_cuarentena
+domain: calidad-aire
+description:
+  purpose: Tabla explícita de auditoría con registros excluidos de la serie analítica por valores ICA
+    fuera de (0, 500] o fechas inválidas.
+  usage: Tabla analítica Mediciones de Calidad del Aire en Cuarentena del paquete abierto calidad-aire-bo
+    (TLP:CLEAR, CC-BY-4.0).
+schema:
+- name: mediciones_cuarentena
+  logicalType: object
+  physicalType: table
+  physicalName: data/mediciones_cuarentena.csv
+  properties:
+  - name: cuarentena_id
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Identificador determinista del registro en cuarentena.
+  - name: fecha_hora_registro_crudo
+    logicalType: string
+    physicalType: VARCHAR
+    required: false
+    description: Marca temporal original sin alterar tal como llegó de la fuente.
+  - name: lugar_nombre_crudo
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Etiqueta geográfica original del registro observado.
+  - name: estacion_id
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Identificador canónico de la estación asociada.
+  - name: estacion_nombre
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre desambiguado de la estación asociada.
+  - name: codigo_ine_depto
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código departamental INE-DPA de 2 dígitos.
+  - name: departamento
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre oficial del departamento según INE-DPA.
+  - name: codigo_ine_muni
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código municipal INE-DPA de 6 dígitos (DDPPMM).
+  - name: ciudad
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre de la ciudad o municipio asociado.
+  - name: latitude
+    logicalType: number
+    physicalType: DOUBLE
+    required: false
+    description: Latitud WGS84 de la estación.
+  - name: longitude
+    logicalType: number
+    physicalType: DOUBLE
+    required: false
+    description: Longitud WGS84 de la estación.
+  - name: valor_ica_crudo
+    logicalType: string
+    physicalType: VARCHAR
+    required: false
+    description: Valor ICA crudo que incumple el rango válido (0, 500].
+  - name: fuente_codigo
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código canónico de la red institucional de origen.
+  - name: fuente
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre normalizado de la red institucional de origen.
+  - name: fuente_cruda
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Etiqueta textual sin modificar proveniente de la fuente original.
+  - name: observaciones
+    logicalType: string
+    physicalType: VARCHAR
+    required: false
+    description: Observaciones textuales de la fuente primaria.
+  - name: motivo_cuarentena
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código tipificado del motivo de cuarentena conforme a banderas_calidad.
+  - name: regla_ref
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Ruta dentro del paquete hacia el concepto Rule que fundamenta la cuarentena.

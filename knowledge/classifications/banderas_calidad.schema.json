@@ -1,0 +1,78 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "primaryKey": "code",
+  "missingValues": [
+    ""
+  ],
+  "fields": [
+    {
+      "name": "code",
+      "type": "string",
+      "description": "Código canónico de bandera de calidad o motivo de cuarentena.",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Etiqueta descriptiva en español de la bandera.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "parent_code",
+      "type": "string",
+      "description": "Código padre jerárquico (vacío en taxonomía plana).",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "ambito",
+      "type": "string",
+      "description": "Tabla donde aplica el código (mediciones o cuarentena).",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "mediciones",
+          "cuarentena"
+        ]
+      }
+    },
+    {
+      "name": "incluido_en_metricas",
+      "type": "boolean",
+      "description": "Indica si los registros con este código entran por defecto en agregados de ICA.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valid_from",
+      "type": "date",
+      "description": "Inicio de vigencia del código.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valid_to",
+      "type": "date",
+      "description": "Fin exclusivo de vigencia (vacío si vigente).",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "description": "Criterio técnico y operativa de auditoría.",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

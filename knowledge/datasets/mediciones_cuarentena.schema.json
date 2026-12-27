@@ -1,0 +1,162 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "primaryKey": "cuarentena_id",
+  "missingValues": [
+    ""
+  ],
+  "fields": [
+    {
+      "name": "cuarentena_id",
+      "type": "string",
+      "description": "Identificador determinista del registro en cuarentena.",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "fecha_hora_registro_crudo",
+      "type": "string",
+      "description": "Marca temporal original sin alterar tal como llegó de la fuente.",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "lugar_nombre_crudo",
+      "type": "string",
+      "description": "Etiqueta geográfica original del registro observado.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "estacion_id",
+      "type": "string",
+      "description": "Identificador canónico de la estación asociada.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "estacion_nombre",
+      "type": "string",
+      "description": "Nombre desambiguado de la estación asociada.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "codigo_ine_depto",
+      "type": "string",
+      "description": "Código departamental INE-DPA de 2 dígitos.",
+      "constraints": {
+        "required": true,
+        "pattern": "^0[1-9]$"
+      }
+    },
+    {
+      "name": "departamento",
+      "type": "string",
+      "description": "Nombre oficial del departamento según INE-DPA.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "codigo_ine_muni",
+      "type": "string",
+      "description": "Código municipal INE-DPA de 6 dígitos (DDPPMM).",
+      "constraints": {
+        "required": true,
+        "pattern": "^[0-9]{6}$"
+      }
+    },
+    {
+      "name": "ciudad",
+      "type": "string",
+      "description": "Nombre de la ciudad o municipio asociado.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "latitude",
+      "type": "number",
+      "description": "Latitud WGS84 de la estación.",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "longitude",
+      "type": "number",
+      "description": "Longitud WGS84 de la estación.",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "valor_ica_crudo",
+      "type": "string",
+      "description": "Valor ICA crudo que incumple el rango válido (0, 500].",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "fuente_codigo",
+      "type": "string",
+      "description": "Código canónico de la red institucional de origen.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fuente",
+      "type": "string",
+      "description": "Nombre normalizado de la red institucional de origen.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fuente_cruda",
+      "type": "string",
+      "description": "Etiqueta textual sin modificar proveniente de la fuente original.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "observaciones",
+      "type": "string",
+      "description": "Observaciones textuales de la fuente primaria.",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "motivo_cuarentena",
+      "type": "string",
+      "description": "Código tipificado del motivo de cuarentena conforme a banderas_calidad.",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "valor_ica_no_positivo",
+          "valor_ica_mayor_500",
+          "valor_ica_no_numerico",
+          "fecha_invalida_o_nula"
+        ]
+      }
+    },
+    {
+      "name": "regla_ref",
+      "type": "string",
+      "description": "Ruta dentro del paquete hacia el concepto Rule que fundamenta la cuarentena.",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

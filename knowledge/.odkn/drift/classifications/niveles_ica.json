@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T01:02:40Z",
+  "concept_id": "classifications/niveles_ica",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 959,
+        "profiled_at": "2026-12-27T01:02:40Z",
+        "row_count": 6
+      },
+      "target_ref": "classifications/data/niveles_ica.csv",
+      "target_sha256": "a43c3a8d11663f0b1cda09ae633de034a494084744fd47f1d9eb0e99386a37cc"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-27T01:02:40Z",
+  "concept_id": "crosswalks/municipios_a_ine_dpa",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 2608,
+        "checks": [
+          {
+            "affected_count": 0,
+            "rule_id": "crosswalk-integrity",
+            "severity": "info",
+            "status": "pass"
+          }
+        ],
+        "profiled_at": "2026-12-27T01:02:40Z",
+        "row_count": 14
+      },
+      "target_ref": "crosswalks/data/municipios_a_ine_dpa.csv",
+      "target_sha256": "bbe7b2d2dcb7581d40a7035d3d78dea71c75a484041d50fb36669c05651b3470"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

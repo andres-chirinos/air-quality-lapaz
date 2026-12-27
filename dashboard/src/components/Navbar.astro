@@ -1,0 +1,66 @@
+---
+export interface Props {
+  active: 'resumen' | 'territorio' | 'estaciones' | 'datos';
+}
+
+const { active } = Astro.props;
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-brand" href={base}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Aire Bolivia</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Principal">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span>Menú</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li>
+          <a href={base} aria-current={active === 'resumen' ? 'page' : undefined}>Resumen</a>
+        </li>
+        <li>
+          <a href={`${base}territorio/`} aria-current={active === 'territorio' ? 'page' : undefined}>Territorio</a>
+        </li>
+        <li>
+          <a href={`${base}estaciones/`} aria-current={active === 'estaciones' ? 'page' : undefined}>Estaciones</a>
+        </li>
+        <li aria-hidden="true"><span class="nav-divider"></span></li>
+        <li>
+          <a href={`${base}datos/`} aria-current={active === 'datos' ? 'page' : undefined}>Datos</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="search-trigger"
+        command="show-modal"
+        commandfor="buscar-dialog"
+        aria-label="Buscar departamentos, ciudades o estaciones"
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5" />
+          <path d="M10.75 10.75L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span>Buscar</span>
+        <kbd class="kbd-hint" aria-hidden="true">⌘K</kbd>
+      </button>
+    </div>
+  </div>
+</header>

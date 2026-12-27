@@ -1,0 +1,7 @@
+code,label,parent_code,valid_from,valid_to,ica_min,ica_max,color_hex,color_soft_hex,color_ink_hex,notes
+1,Buena,,2014-01-01,,0,50,#4F7A65,#EDF3F0,#315443,Calidad del aire satisfactoria; riesgo mínimo o nulo para la salud.
+2,Moderada,,2014-01-01,,51,100,#A68F32,#F7F4E4,#665717,Calidad aceptable; posible sensibilidad leve en personas muy vulnerables.
+3,Dañina a grupos sensibles,,2014-01-01,,101,150,#C27D2C,#FBF4EA,#7D4C12,"Niños, adultos mayores y personas con afecciones respiratorias pueden experimentar efectos."
+4,Dañina a la salud,,2014-01-01,,151,200,#B84A39,#F9ECEA,#8F3325,Toda la población puede comenzar a experimentar efectos; grupos sensibles con mayor riesgo.
+5,Muy dañina,,2014-01-01,,201,300,#7A4E73,#F4EEF3,#5C3756,Alerta sanitaria; el riesgo de efectos adversos aumenta para toda la población.
+6,Peligrosa,,2014-01-01,,301,500,#6E2233,#F5EAED,#5A1927,Condiciones de emergencia sanitaria; evitar exposición prolongada al aire libre.

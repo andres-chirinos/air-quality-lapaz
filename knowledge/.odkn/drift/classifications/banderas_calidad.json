@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-27T01:02:40Z",
+  "concept_id": "classifications/banderas_calidad",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 1182,
+        "profiled_at": "2026-12-27T01:02:40Z",
+        "row_count": 6
+      },
+      "target_ref": "classifications/data/banderas_calidad.csv",
+      "target_sha256": "f19b46a3031f0daf7bce071ac390c8d42913fe8f8f4eda905d9d360d717b44b0"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

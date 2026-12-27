@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "classifications/redes_monitoreo",
+  "resources": [
+    {
+      "id": "redes_monitoreo_csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/data/redes_monitoreo.csv",
+      "contract_ref": "classifications/redes_monitoreo.schema.json",
+      "connector_id": "duckdb-csv",
+      "capabilities": [
+        "csv-read",
+        "sql-query"
+      ],
+      "max_bytes_hint": 4096
+    }
+  ]
+}

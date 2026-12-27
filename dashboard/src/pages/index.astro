@@ -1,0 +1,257 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import IcaLegend from '../components/IcaLegend.astro';
+---
+
+<EditorialLayout
+  title="Resumen"
+  description="Panorama nacional del Índice de Calidad del Aire en Bolivia a partir de redes oficiales de monitoreo."
+  active="resumen"
+>
+  <header class="page-header">
+    <div class="page-header-text">
+      <span class="eyebrow">Calidad del aire · Bolivia</span>
+      <h1 class="page-title">Resumen</h1>
+      <p class="page-subtitle">
+        Indicadores nacionales de calidad del aire calculados sobre mediciones válidas de las redes públicas municipales y nacionales.
+      </p>
+    </div>
+    <div class="source-pill">
+      <strong>Fuente:</strong>
+      <span id="resumen-source-period">GAMLP · MMAyA · Red MoniCA Potosí</span>
+    </div>
+  </header>
+
+  <section class="kpi-strip" aria-label="Indicadores principales">
+    <div class="kpi-cell">
+      <span class="kpi-label">Registros válidos</span>
+      <span class="kpi-value" id="kpi-validos">—</span>
+      <span class="kpi-meta" id="kpi-validos-meta">Mediciones verificadas</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">ICA promedio nacional</span>
+      <span class="kpi-value" id="kpi-promedio">—</span>
+      <span class="kpi-meta" id="kpi-promedio-badge">Cargando nivel...</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">Cobertura territorial</span>
+      <span class="kpi-value" id="kpi-cobertura">—</span>
+      <span class="kpi-meta" id="kpi-cobertura-meta">Estaciones activas</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">Periodo histórico</span>
+      <span class="kpi-value" id="kpi-periodo">—</span>
+      <span class="kpi-meta" id="kpi-periodo-meta">Serie consolidada</span>
+    </div>
+  </section>
+
+  <div class="grid-map-split">
+    <section class="card" aria-labelledby="h2-mapa">
+      <div class="card-header">
+        <h2 id="h2-mapa" class="card-title">Mapa</h2>
+        <span class="card-subtitle">Promedio departamental y estaciones oficiales</span>
+      </div>
+      <figure class="chart-figure">
+        <div id="resumen-map" class="chart-host map-host"></div>
+        <div id="resumen-map-status" class="map-status-bar" role="status" aria-live="polite">
+          Seleccione un departamento para ver su detalle territorial o una estación para explorar su serie.
+        </div>
+        <IcaLegend />
+      </figure>
+    </section>
+
+    <div class="stack">
+      <section class="card" aria-labelledby="h2-niveles">
+        <div class="card-header">
+          <h2 id="h2-niveles" class="card-title">Niveles</h2>
+          <span class="card-subtitle">Distribución por categoría sanitaria del ICA</span>
+        </div>
+        <figure class="chart-figure">
+          <div id="resumen-levels" class="chart-host"></div>
+          <figcaption class="chart-caption">
+            Proporción de lecturas válidas según los seis umbrales oficiales del Índice de Calidad del Aire.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="card" aria-labelledby="h2-fuentes">
+        <div class="card-header">
+          <h2 id="h2-fuentes" class="card-title">Fuentes</h2>
+          <span class="card-subtitle">Aporte por red institucional de monitoreo</span>
+        </div>
+        <ul id="resumen-sources" class="source-list" aria-label="Redes institucionales de monitoreo"></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="h2-tendencia">
+    <div class="card-header">
+      <h2 id="h2-tendencia" class="card-title">Tendencia</h2>
+      <span class="card-subtitle">Promedio mensual nacional (línea) y percentil 95 (banda sombreada)</span>
+    </div>
+    <figure class="chart-figure">
+      <div id="resumen-trend" class="chart-host"></div>
+      <figcaption class="chart-caption">
+        Las líneas horizontales punteadas marcan los umbrales de referencia del ICA (50, 100, 150, 200 y 300).
+      </figcaption>
+    </figure>
+  </section>
+
+  <script>
+    import { mountObservableChart } from '../scripts/ojs';
+    import {
+      renderBoliviaMapSvg,
+      renderLevelsChart,
+      renderTrendChart,
+      type DeptAggregate,
+      type LevelDatum,
+      type MonthlyTrendDatum,
+      type StationMarker,
+    } from '../scripts/charts';
+    import {
+      escapeHtml,
+      fmtDec,
+      fmtInt,
+      fmtPct,
+      renderIcaBadgeHtml,
+      resolveDataUrl,
+      resolveUrl,
+      showEditorialError,
+    } from '../scripts/ui';
+
+    interface SummaryPayload {
+      kpis: {
+        registros_validos: number;
+        ica_promedio: number;
+        ica_mediana: number;
+        ica_p95: number;
+        ica_maximo: number;
+        nivel_codigo: string;
+        nivel: string;
+        departamentos: number;
+        ciudades: number;
+        estaciones: number;
+        redes: number;
+        fecha_inicio: string;
+        fecha_fin: string;
+        periodo: string;
+      };
+      departamentos: DeptAggregate[];
+      estaciones: StationMarker[];
+      niveles: LevelDatum[];
+      tendencia_mensual: MonthlyTrendDatum[];
+      fuentes: Array<{
+        nombre: string;
+        nombre_corto: string;
+        registros: number;
+        porcentaje: number;
+        estaciones: number;
+        ciudades: number;
+        ica_promedio: number;
+        nivel_codigo: string;
+        nivel: string;
+        periodo: string;
+      }>;
+    }
+
+    async function initResumen() {
+      const res = await fetch(resolveDataUrl('summary.json'));
+      if (!res.ok) throw new Error('No se pudo cargar el resumen nacional');
+      const data = (await res.json()) as SummaryPayload;
+      const { kpis } = data;
+
+      const el = (id: string) => document.getElementById(id);
+
+      const srcPeriod = el('resumen-source-period');
+      if (srcPeriod) {
+        srcPeriod.textContent = `GAMLP · MMAyA · Red MoniCA Potosí (${kpis.periodo})`;
+      }
+
+      const kVal = el('kpi-validos');
+      if (kVal) kVal.textContent = fmtInt(kpis.registros_validos);
+      const kValMeta = el('kpi-validos-meta');
+      if (kValMeta) kValMeta.textContent = `Mediana ${fmtDec(kpis.ica_mediana)} · P95 ${fmtDec(kpis.ica_p95)}`;
+
+      const kProm = el('kpi-promedio');
+      if (kProm) kProm.textContent = fmtDec(kpis.ica_promedio);
+      const kPromBadge = el('kpi-promedio-badge');
+      if (kPromBadge) kPromBadge.innerHTML = renderIcaBadgeHtml(kpis.nivel_codigo, kpis.nivel);
+
+      const kCob = el('kpi-cobertura');
+      if (kCob) kCob.textContent = `${kpis.departamentos} deptos · ${kpis.ciudades} ciudades`;
+      const kCobMeta = el('kpi-cobertura-meta');
+      if (kCobMeta) kCobMeta.textContent = `${kpis.estaciones} estaciones en ${kpis.redes} redes oficiales`;
+
+      const kPer = el('kpi-periodo');
+      if (kPer) kPer.textContent = kpis.periodo;
+      const kPerMeta = el('kpi-periodo-meta');
+      if (kPerMeta) kPerMeta.textContent = `${kpis.fecha_inicio} al ${kpis.fecha_fin}`;
+
+      // Bolivia offline SVG map
+      const mapHost = el('resumen-map');
+      const mapStatus = el('resumen-map-status');
+      if (mapHost) {
+        mountObservableChart(mapHost, (width) =>
+          renderBoliviaMapSvg({
+            width,
+            departments: data.departamentos,
+            stations: data.estaciones,
+            onHover: (txt) => {
+              if (mapStatus) mapStatus.textContent = txt;
+            },
+            onSelectDepto: (code) => {
+              window.location.href = resolveUrl(`territorio/?depto=${encodeURIComponent(code)}`);
+            },
+            onSelectStation: (station) => {
+              window.location.href = resolveUrl(`estaciones/?estacion=${encodeURIComponent(station.id)}`);
+            },
+          })
+        );
+      }
+
+      // 6-level matte horizontal bar chart
+      const levelsHost = el('resumen-levels');
+      if (levelsHost) {
+        mountObservableChart(levelsHost, (width) => renderLevelsChart(data.niveles, width));
+      }
+
+      // Monthly national trend
+      const trendHost = el('resumen-trend');
+      if (trendHost) {
+        mountObservableChart(trendHost, (width) => renderTrendChart(data.tendencia_mensual, width));
+      }
+
+      // Normalized monitoring networks list
+      const sourcesEl = el('resumen-sources');
+      if (sourcesEl) {
+        sourcesEl.innerHTML = data.fuentes
+          .map(
+            (f) => `
+              <li class="source-row">
+                <div class="source-row-top">
+                  <span class="source-name">${escapeHtml(f.nombre)}</span>
+                  <span class="source-stats">${fmtInt(f.registros)} lecturas (${fmtPct(f.porcentaje)})</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill" style="inline-size: ${Math.max(2, f.porcentaje)}%"></div>
+                </div>
+                <div class="source-row-top">
+                  <span class="source-stats">${f.estaciones} ${f.estaciones === 1 ? 'estación' : 'estaciones'} · ${f.ciudades} ${f.ciudades === 1 ? 'ciudad' : 'ciudades'} · ${escapeHtml(f.periodo)}</span>
+                  <span>${renderIcaBadgeHtml(f.nivel_codigo, `ICA ${fmtDec(f.ica_promedio)}`)}</span>
+                </div>
+              </li>
+            `
+          )
+          .join('');
+      }
+    }
+
+    initResumen().catch((err) => {
+      console.error(err);
+      showEditorialError(
+        'No se pudieron cargar los datos del resumen nacional. Recargue la página o intente nuevamente más tarde.',
+        { clearLoadingIds: ['kpi-promedio-badge'] }
+      );
+    });
+  </script>
+</EditorialLayout>

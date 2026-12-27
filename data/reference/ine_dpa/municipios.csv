@@ -1,0 +1,344 @@
+codigo_ine,municipio,alias,codigo_provincia,provincia,codigo_departamento,departamento
+010101,Sucre,,0101,Oropeza,01,Chuquisaca
+010102,Yotala,,0101,Oropeza,01,Chuquisaca
+010103,Poroma,,0101,Oropeza,01,Chuquisaca
+010201,Azurduy,,0102,Azurduy,01,Chuquisaca
+010202,Tarvita,,0102,Azurduy,01,Chuquisaca
+010301,Zudáñez,,0103,Zudáñez,01,Chuquisaca
+010302,Presto,,0103,Zudáñez,01,Chuquisaca
+010303,Mojocoya,,0103,Zudáñez,01,Chuquisaca
+010304,Icla,,0103,Zudáñez,01,Chuquisaca
+010401,Padilla,,0104,Tomina,01,Chuquisaca
+010402,Tomina,,0104,Tomina,01,Chuquisaca
+010403,Sopachuy,,0104,Tomina,01,Chuquisaca
+010404,Alcalá,,0104,Tomina,01,Chuquisaca
+010405,El Villar,,0104,Tomina,01,Chuquisaca
+010501,Monteagudo,,0105,Hernando Siles,01,Chuquisaca
+010502,Huacareta,,0105,Hernando Siles,01,Chuquisaca
+010601,Tarabuco,,0106,Yamparáez,01,Chuquisaca
+010602,Yamparáez,,0106,Yamparáez,01,Chuquisaca
+010701,Camargo,,0107,Nor Cinti,01,Chuquisaca
+010702,San Lucas,,0107,Nor Cinti,01,Chuquisaca
+010703,Incahuasi,,0107,Nor Cinti,01,Chuquisaca
+010704,Villa Charcas,,0107,Nor Cinti,01,Chuquisaca
+010801,Villa Serrano,,0108,Belisario Boeto,01,Chuquisaca
+010901,Villa Abecia,,0109,Sud Cinti,01,Chuquisaca
+010902,Culpina,,0109,Sud Cinti,01,Chuquisaca
+010903,Las Carreras,,0109,Sud Cinti,01,Chuquisaca
+011001,Villa Vaca Guzmán,,0110,Luis Calvo,01,Chuquisaca
+011002,Huacaya (Autonomía Guaraní Chaqueño de Huacaya),Huacaya,0110,Luis Calvo,01,Chuquisaca
+011003,Macharetí,,0110,Luis Calvo,01,Chuquisaca
+020101,Nuestra Señora de La Paz,La Paz,0201,Murillo,02,La Paz
+020102,Palca,,0201,Murillo,02,La Paz
+020103,Mecapaca,,0201,Murillo,02,La Paz
+020104,Achocalla,,0201,Murillo,02,La Paz
+020105,El Alto,,0201,Murillo,02,La Paz
+020201,Achacachi,,0202,Omasuyos,02,La Paz
+020202,Villa Ancoraimes,,0202,Omasuyos,02,La Paz
+020203,Huarina,,0202,Omasuyos,02,La Paz
+020204,Santiago de Huata,,0202,Omasuyos,02,La Paz
+020205,Huatajata,,0202,Omasuyos,02,La Paz
+020206,Chua Cocani,,0202,Omasuyos,02,La Paz
+020301,Corocoro,,0203,Pacajes,02,La Paz
+020302,Caquiaviri,,0203,Pacajes,02,La Paz
+020303,Calacoto,,0203,Pacajes,02,La Paz
+020304,Comanche,,0203,Pacajes,02,La Paz
+020305,Charaña,,0203,Pacajes,02,La Paz
+020306,Waldo Ballivián,,0203,Pacajes,02,La Paz
+020307,Nazacara de Pacajes,,0203,Pacajes,02,La Paz
+020308,Santiago de Callapa,,0203,Pacajes,02,La Paz
+020401,Puerto Acosta,,0204,Camacho,02,La Paz
+020402,Mocomoco,,0204,Camacho,02,La Paz
+020403,Puerto Mayor de Carabuco,,0204,Camacho,02,La Paz
+020404,Humanata,,0204,Camacho,02,La Paz
+020405,Escoma,,0204,Camacho,02,La Paz
+020501,Chuma,,0205,Muñecas,02,La Paz
+020502,Ayata,,0205,Muñecas,02,La Paz
+020503,Aucapata,,0205,Muñecas,02,La Paz
+020601,Sorata,,0206,Larecaja,02,La Paz
+020602,Guanay,,0206,Larecaja,02,La Paz
+020603,Tacacoma,,0206,Larecaja,02,La Paz
+020604,Quiabaya,,0206,Larecaja,02,La Paz
+020605,Combaya,,0206,Larecaja,02,La Paz
+020606,Tipuani,,0206,Larecaja,02,La Paz
+020607,Mapiri,,0206,Larecaja,02,La Paz
+020608,Teoponte,,0206,Larecaja,02,La Paz
+020701,Apolo,,0207,Franz Tamayo,02,La Paz
+020702,Pelechuco,,0207,Franz Tamayo,02,La Paz
+020801,Viacha,,0208,Ingavi,02,La Paz
+020802,Puerto Mayor de Guaqui,,0208,Ingavi,02,La Paz
+020803,Tiahuanacu,,0208,Ingavi,02,La Paz
+020804,Desaguadero,,0208,Ingavi,02,La Paz
+020805,La (Marka) San Andrés de Machaca,San Andrés de Machaca,0208,Ingavi,02,La Paz
+020806,Jesús de Machaka,,0208,Ingavi,02,La Paz
+020807,Taraco,,0208,Ingavi,02,La Paz
+020901,Luribay,,0209,Loayza,02,La Paz
+020902,Sapahaqui,,0209,Loayza,02,La Paz
+020903,Yaco,,0209,Loayza,02,La Paz
+020904,Malla,,0209,Loayza,02,La Paz
+020905,Cairoma,,0209,Loayza,02,La Paz
+021001,Inquisivi,,0210,Inquisivi,02,La Paz
+021002,Quime,,0210,Inquisivi,02,La Paz
+021003,Cajuata,,0210,Inquisivi,02,La Paz
+021004,Colquiri,,0210,Inquisivi,02,La Paz
+021005,Ichoca,,0210,Inquisivi,02,La Paz
+021006,Villa Libertad Licoma,,0210,Inquisivi,02,La Paz
+021101,Chulumani,,0211,Sur Yungas,02,La Paz
+021102,Irupana,,0211,Sur Yungas,02,La Paz
+021103,Yanacachi,,0211,Sur Yungas,02,La Paz
+021104,Palos Blancos,,0211,Sur Yungas,02,La Paz
+021105,La Asunta,,0211,Sur Yungas,02,La Paz
+021201,Pucarani,,0212,Los Andes,02,La Paz
+021202,Laja,,0212,Los Andes,02,La Paz
+021203,Batallas,,0212,Los Andes,02,La Paz
+021204,Puerto Pérez,,0212,Los Andes,02,La Paz
+021301,Sicasica,,0213,Aroma,02,La Paz
+021302,Umala,,0213,Aroma,02,La Paz
+021303,Ayo Ayo,,0213,Aroma,02,La Paz
+021304,Calamarca,,0213,Aroma,02,La Paz
+021305,Patacamaya,,0213,Aroma,02,La Paz
+021306,Colquencha,,0213,Aroma,02,La Paz
+021307,Collana,,0213,Aroma,02,La Paz
+021401,Coroico,,0214,Nor Yungas,02,La Paz
+021402,Coripata,,0214,Nor Yungas,02,La Paz
+021501,Ixiamas,,0215,Abel Iturralde,02,La Paz
+021502,San Buenaventura,,0215,Abel Iturralde,02,La Paz
+021601,Charazani,,0216,Bautista Saavedra,02,La Paz
+021602,Curva,,0216,Bautista Saavedra,02,La Paz
+021701,Copacabana,,0217,Manco Kapac,02,La Paz
+021702,San Pedro de Tiquina,,0217,Manco Kapac,02,La Paz
+021703,Tito Yupanqui,,0217,Manco Kapac,02,La Paz
+021801,San Pedro de Curahuara,,0218,Gualberto Villarroel,02,La Paz
+021802,Papel Pampa,,0218,Gualberto Villarroel,02,La Paz
+021803,Chacarilla,,0218,Gualberto Villarroel,02,La Paz
+021901,Santiago de Machaca,,0219,General José Manuel Pando,02,La Paz
+021902,Catacora,,0219,General José Manuel Pando,02,La Paz
+022001,Caranavi,,0220,Caranavi,02,La Paz
+022002,Alto Beni,,0220,Caranavi,02,La Paz
+030101,Cochabamba,,0301,Cercado,03,Cochabamba
+030201,Aiquile,,0302,Campero,03,Cochabamba
+030202,Pasorapa,,0302,Campero,03,Cochabamba
+030203,Omereque,,0302,Campero,03,Cochabamba
+030301,Ayopaya,,0303,Ayopaya,03,Cochabamba
+030302,Morochata,,0303,Ayopaya,03,Cochabamba
+030303,Cocapata,,0303,Ayopaya,03,Cochabamba
+030401,Tarata,,0304,Esteban Arze,03,Cochabamba
+030402,Anzaldo,,0304,Esteban Arze,03,Cochabamba
+030403,Arbieto,,0304,Esteban Arze,03,Cochabamba
+030404,Sacabamba,,0304,Esteban Arze,03,Cochabamba
+030501,Arani,,0305,Arani,03,Cochabamba
+030502,Vacas,,0305,Arani,03,Cochabamba
+030601,Arque,,0306,Arque,03,Cochabamba
+030602,Tacopaya,,0306,Arque,03,Cochabamba
+030701,Capinota,,0307,Capinota,03,Cochabamba
+030702,Santiváñez,,0307,Capinota,03,Cochabamba
+030703,Sicaya,,0307,Capinota,03,Cochabamba
+030801,Cliza,,0308,Germán Jordán,03,Cochabamba
+030802,Toco,,0308,Germán Jordán,03,Cochabamba
+030803,Tolata,,0308,Germán Jordán,03,Cochabamba
+030901,Quillacollo,,0309,Quillacollo,03,Cochabamba
+030902,Sipesipe,,0309,Quillacollo,03,Cochabamba
+030903,Tiquipaya,,0309,Quillacollo,03,Cochabamba
+030904,Vinto,,0309,Quillacollo,03,Cochabamba
+030905,Colcapirhua,,0309,Quillacollo,03,Cochabamba
+031001,Sacaba,,0310,Chapare,03,Cochabamba
+031002,Colomi,,0310,Chapare,03,Cochabamba
+031003,Villa Tunari,,0310,Chapare,03,Cochabamba
+031101,Tapacarí,,0311,Tapacarí,03,Cochabamba
+031201,Totora,,0312,Carrasco,03,Cochabamba
+031202,Pojo,,0312,Carrasco,03,Cochabamba
+031203,Pocona,,0312,Carrasco,03,Cochabamba
+031204,Chimoré,,0312,Carrasco,03,Cochabamba
+031205,Puerto Villarroel,,0312,Carrasco,03,Cochabamba
+031206,Entre Ríos,,0312,Carrasco,03,Cochabamba
+031301,Mizque,,0313,Mizque,03,Cochabamba
+031302,Vila Vila,,0313,Mizque,03,Cochabamba
+031303,Alalay,,0313,Mizque,03,Cochabamba
+031304,TIOC-Raqaypampa,Raqaypampa,0313,Mizque,03,Cochabamba
+031401,Punata,,0314,Punata,03,Cochabamba
+031402,Villa Rivero,,0314,Punata,03,Cochabamba
+031403,San Benito,,0314,Punata,03,Cochabamba
+031404,Tacachi,,0314,Punata,03,Cochabamba
+031405,Villa Gualberto Villarroel,,0314,Punata,03,Cochabamba
+031501,Bolívar,,0315,Bolívar,03,Cochabamba
+031601,Tiraque,,0316,Tiraque,03,Cochabamba
+031602,Shinahota,,0316,Tiraque,03,Cochabamba
+040101,Oruro,,0401,Cercado,04,Oruro
+040102,Caracollo,,0401,Cercado,04,Oruro
+040103,El Choro,,0401,Cercado,04,Oruro
+040104,Paria,,0401,Cercado,04,Oruro
+040201,Challapata,,0402,Abaroa,04,Oruro
+040202,Santuario de Quillacas,,0402,Abaroa,04,Oruro
+040301,Corque,,0403,Carangas,04,Oruro
+040302,Choquecota,,0403,Carangas,04,Oruro
+040401,Curahuara de Carangas,,0404,Sajama,04,Oruro
+040402,Turco,,0404,Sajama,04,Oruro
+040501,Huachacalla,,0405,Litoral,04,Oruro
+040502,Escara,,0405,Litoral,04,Oruro
+040503,Cruz de Machacamarca,,0405,Litoral,04,Oruro
+040504,Yunguyo del Litoral,,0405,Litoral,04,Oruro
+040505,Esmeralda,,0405,Litoral,04,Oruro
+040601,Poopó,,0406,Poopó,04,Oruro
+040602,Pazña,,0406,Poopó,04,Oruro
+040603,Antequera,,0406,Poopó,04,Oruro
+040701,Huanuni,,0407,Pantaleón Dalence,04,Oruro
+040702,Machacamarca,,0407,Pantaleón Dalence,04,Oruro
+040801,Salinas de Garci Mendoza (Autonomía Indígena Originario Campesina de Salinas),Salinas de Garci Mendoza,0408,Ladislao Cabrera,04,Oruro
+040802,Pampa Aullagas,,0408,Ladislao Cabrera,04,Oruro
+040901,Sabaya,,0409,Sabaya,04,Oruro
+040902,Coipasa,,0409,Sabaya,04,Oruro
+040903,Uru Chipaya (Nación Originaria Uru Chipaya),Uru Chipaya,0409,Sabaya,04,Oruro
+041001,Toledo,,0410,Saucarí,04,Oruro
+041101,Eucaliptus,,0411,Tomás Barrón,04,Oruro
+041201,Andamarca,,0412,Sur Carangas,04,Oruro
+041202,Belén de Andamarca,,0412,Sur Carangas,04,Oruro
+041301,Totora,San Pedro de Totora,0413,San Pedro de Totora,04,Oruro
+041401,Santiago de Huari,,0414,Sebastián Pagador,04,Oruro
+041501,La Rivera,,0415,Mejillones,04,Oruro
+041502,Todos Santos,,0415,Mejillones,04,Oruro
+041503,Carangas,,0415,Mejillones,04,Oruro
+041601,Santiago de Huayllamarca,,0416,Nor Carangas,04,Oruro
+050101,Potosí,,0501,Tomás Frías,05,Potosí
+050102,Tinguipaya,,0501,Tomás Frías,05,Potosí
+050103,Yocalla,,0501,Tomás Frías,05,Potosí
+050104,Urmiri,,0501,Tomás Frías,05,Potosí
+050201,Uncía,,0502,Rafael Bustillo,05,Potosí
+050202,Chayanta,,0502,Rafael Bustillo,05,Potosí
+050203,Llallagua,,0502,Rafael Bustillo,05,Potosí
+050204,Chuquihuta Ayllu Jucumani,,0502,Rafael Bustillo,05,Potosí
+050301,Betanzos,,0503,Cornelio Saavedra,05,Potosí
+050302,Chaquí,,0503,Cornelio Saavedra,05,Potosí
+050303,Tacobamba,,0503,Cornelio Saavedra,05,Potosí
+050401,Colquechaca,,0504,Chayanta,05,Potosí
+050402,Ravelo,,0504,Chayanta,05,Potosí
+050403,Pocoata,,0504,Chayanta,05,Potosí
+050404,Ocurí,,0504,Chayanta,05,Potosí
+050405,San Pedro de Macha,,0504,Chayanta,05,Potosí
+050501,San Pedro,San Pedro de Buena Vista,0505,Charcas,05,Potosí
+050502,Toro Toro,,0505,Charcas,05,Potosí
+050601,Cotagaita,,0506,Nor Chichas,05,Potosí
+050602,Vitichi,,0506,Nor Chichas,05,Potosí
+050701,Sacaca,,0507,Alonso de Ibáñez,05,Potosí
+050702,Caripuyo,,0507,Alonso de Ibáñez,05,Potosí
+050801,Tupiza,,0508,Sur Chichas,05,Potosí
+050802,Atocha,,0508,Sur Chichas,05,Potosí
+050901,"Colcha ""K""",,0509,Nor Lípez,05,Potosí
+050902,San Pedro de Quemes,,0509,Nor Lípez,05,Potosí
+051001,San Pablo,,0510,Sur Lípez,05,Potosí
+051002,Mojinete,,0510,Sur Lípez,05,Potosí
+051003,San Antonio de Esmoruco,,0510,Sur Lípez,05,Potosí
+051101,Puna,,0511,José María Linares,05,Potosí
+051102,"Caiza ""D""",,0511,José María Linares,05,Potosí
+051103,Ckochas,,0511,José María Linares,05,Potosí
+051201,Uyuni,,0512,Antonio Quijarro,05,Potosí
+051202,Tomave,,0512,Antonio Quijarro,05,Potosí
+051203,Porco,,0512,Antonio Quijarro,05,Potosí
+051204,TIOC-Jatun Ayllu Yura,Jatun Ayllu Yura,0512,Antonio Quijarro,05,Potosí
+051301,Arampampa,,0513,General Bernardino Bilbao,05,Potosí
+051302,Acasio,,0513,General Bernardino Bilbao,05,Potosí
+051401,Llica,,0514,Daniel Campos,05,Potosí
+051402,Tahua,,0514,Daniel Campos,05,Potosí
+051501,Villazón,,0515,Modesto Omiste,05,Potosí
+051601,San Agustín,,0516,Enrique Baldivieso,05,Potosí
+060101,Tarija,,0601,Cercado,06,Tarija
+060201,Padcaya,,0602,Arce,06,Tarija
+060202,Bermejo,,0602,Arce,06,Tarija
+060301,Yacuiba,,0603,Gran Chaco,06,Tarija
+060302,Caraparí,,0603,Gran Chaco,06,Tarija
+060303,Villa Montes,,0603,Gran Chaco,06,Tarija
+060401,Uriondo,,0604,Avilez,06,Tarija
+060402,Yunchará,,0604,Avilez,06,Tarija
+060501,San Lorenzo,,0605,Méndez,06,Tarija
+060502,El Puente,,0605,Méndez,06,Tarija
+060601,Entre Ríos,,0606,O'Connor,06,Tarija
+070101,Santa Cruz de la Sierra,Santa Cruz,0701,Andrés Ibáñez,07,Santa Cruz
+070102,Cotoca,,0701,Andrés Ibáñez,07,Santa Cruz
+070103,Porongo,,0701,Andrés Ibáñez,07,Santa Cruz
+070104,La Guardia,,0701,Andrés Ibáñez,07,Santa Cruz
+070105,El Torno,,0701,Andrés Ibáñez,07,Santa Cruz
+070201,Warnes,,0702,Warnes,07,Santa Cruz
+070202,Okinawa Uno,,0702,Warnes,07,Santa Cruz
+070301,San Ignacio,San Ignacio de Velasco,0703,Velasco,07,Santa Cruz
+070302,San Miguel,,0703,Velasco,07,Santa Cruz
+070303,San Rafael,,0703,Velasco,07,Santa Cruz
+070401,Buena Vista,,0704,Ichilo,07,Santa Cruz
+070402,San Carlos,,0704,Ichilo,07,Santa Cruz
+070403,Yapacaní,,0704,Ichilo,07,Santa Cruz
+070404,San Juan,,0704,Ichilo,07,Santa Cruz
+070501,San José,,0705,Chiquitos,07,Santa Cruz
+070502,Pailón,,0705,Chiquitos,07,Santa Cruz
+070503,Roboré,,0705,Chiquitos,07,Santa Cruz
+070601,Portachuelo,,0706,Sara,07,Santa Cruz
+070602,Santa Rosa,Santa Rosa del Sara,0706,Sara,07,Santa Cruz
+070603,Colpa Bélgica,,0706,Sara,07,Santa Cruz
+070701,Lagunillas,,0707,Cordillera,07,Santa Cruz
+070702,Charagua (Autonomía Guaraní Charagua Iyambae),Charagua,0707,Cordillera,07,Santa Cruz
+070703,Cabezas,,0707,Cordillera,07,Santa Cruz
+070704,Cuevo,,0707,Cordillera,07,Santa Cruz
+070705,Gutiérrez (Autonomía Indígena Kereimba Iyaambae),Gutiérrez,0707,Cordillera,07,Santa Cruz
+070706,Camiri,,0707,Cordillera,07,Santa Cruz
+070707,Boyuibe,,0707,Cordillera,07,Santa Cruz
+070801,Vallegrande,,0708,Valle Grande,07,Santa Cruz
+070802,Trigal,,0708,Valle Grande,07,Santa Cruz
+070803,Moromoro,,0708,Valle Grande,07,Santa Cruz
+070804,Postrervalle,,0708,Valle Grande,07,Santa Cruz
+070805,Pucará,,0708,Valle Grande,07,Santa Cruz
+070901,Samaipata,,0709,Florida,07,Santa Cruz
+070902,Pampagrande,,0709,Florida,07,Santa Cruz
+070903,Mairana,,0709,Florida,07,Santa Cruz
+070904,Quirusillas,,0709,Florida,07,Santa Cruz
+071001,Montero,,0710,Obispo Santisteban,07,Santa Cruz
+071002,General Saavedra,,0710,Obispo Santisteban,07,Santa Cruz
+071003,Mineros,,0710,Obispo Santisteban,07,Santa Cruz
+071004,Fernández Alonso,,0710,Obispo Santisteban,07,Santa Cruz
+071005,San Pedro,,0710,Obispo Santisteban,07,Santa Cruz
+071101,Concepción,,0711,Ñuflo de Chávez,07,Santa Cruz
+071102,San Javier,,0711,Ñuflo de Chávez,07,Santa Cruz
+071103,San Julián,,0711,Ñuflo de Chávez,07,Santa Cruz
+071104,San Antonio de Lomerio,,0711,Ñuflo de Chávez,07,Santa Cruz
+071105,San Ramón,,0711,Ñuflo de Chávez,07,Santa Cruz
+071106,Cuatro Cañadas,,0711,Ñuflo de Chávez,07,Santa Cruz
+071201,San Matías,,0712,Ángel Sandoval,07,Santa Cruz
+071301,Comarapa,,0713,Manuel María Caballero,07,Santa Cruz
+071302,Saipina,,0713,Manuel María Caballero,07,Santa Cruz
+071401,Puerto Suárez,,0714,Germán Busch,07,Santa Cruz
+071402,Puerto Quijarro,,0714,Germán Busch,07,Santa Cruz
+071403,El Carmen Rivero Tórrez,,0714,Germán Busch,07,Santa Cruz
+071501,Ascención de Guarayos,,0715,Guarayos,07,Santa Cruz
+071502,Urubichá,,0715,Guarayos,07,Santa Cruz
+071503,El Puente,,0715,Guarayos,07,Santa Cruz
+080101,Trinidad,,0801,Cercado,08,Beni
+080102,San Javier,,0801,Cercado,08,Beni
+080201,Riberalta,,0802,Vaca Diez,08,Beni
+080202,Guayaramerín,,0802,Vaca Diez,08,Beni
+080301,Reyes,,0803,General José Ballivián,08,Beni
+080302,San Borja,,0803,General José Ballivián,08,Beni
+080303,Santa Rosa,Santa Rosa del Yacuma,0803,General José Ballivián,08,Beni
+080304,Puerto Menor de Rurrenabaque,,0803,General José Ballivián,08,Beni
+080401,Santa Ana,,0804,Yacuma,08,Beni
+080402,Exaltación,,0804,Yacuma,08,Beni
+080501,San Ignacio,San Ignacio de Moxos,0805,Moxos,08,Beni
+080601,Loreto,,0806,Marbán,08,Beni
+080602,San Andrés,,0806,Marbán,08,Beni
+080701,San Joaquín,,0807,Mamoré,08,Beni
+080702,San Ramón,,0807,Mamoré,08,Beni
+080703,Puerto Siles,,0807,Mamoré,08,Beni
+080801,Magdalena,,0808,Iténez,08,Beni
+080802,Baures,,0808,Iténez,08,Beni
+080803,Huacaraje,,0808,Iténez,08,Beni
+080901,TIOC-Territorio Indígena Multiétnico,Territorio Indígena Multiétnico,0809,Territorio Indígena Multiétnico,08,Beni
+090101,Cobija,,0901,Nicolás Suárez,09,Pando
+090102,Porvenir,,0901,Nicolás Suárez,09,Pando
+090103,Bolpebra,,0901,Nicolás Suárez,09,Pando
+090104,Bella Flor,,0901,Nicolás Suárez,09,Pando
+090201,Puerto Rico,,0902,Manuripi,09,Pando
+090202,San Pedro,,0902,Manuripi,09,Pando
+090203,Filadelfia,,0902,Manuripi,09,Pando
+090301,Puerto Gonzalo Moreno,,0903,Madre de Dios,09,Pando
+090302,San Lorenzo,,0903,Madre de Dios,09,Pando
+090303,Sena,,0903,Madre de Dios,09,Pando
+090401,Santa Rosa,Santa Rosa del Abuná,0904,Abuná,09,Pando
+090402,Ingavi,,0904,Abuná,09,Pando
+090501,Nueva Esperanza,,0905,Federico Román,09,Pando
+090502,Villa Nueva,,0905,Federico Román,09,Pando
+090503,Santos Mercado,,0905,Federico Román,09,Pando

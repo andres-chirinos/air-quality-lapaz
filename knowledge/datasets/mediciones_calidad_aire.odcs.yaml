@@ -1,0 +1,148 @@
+apiVersion: v3.0.2
+kind: DataContract
+id: urn:calidad-aire-bo:contract:mediciones_calidad_aire
+version: "1.0.0"
+status: active
+name: mediciones_calidad_aire
+domain: calidad-aire
+description:
+  purpose: Serie histórica y continua reconciliada del Índice de Calidad del Aire (ICA) con preservación
+    de etiquetas crudas y bandera de calidad.
+  usage: Tabla analítica Mediciones de Calidad del Aire en Bolivia (ICA) del paquete abierto calidad-aire-bo
+    (TLP:CLEAR, CC-BY-4.0).
+schema:
+- name: mediciones_calidad_aire
+  logicalType: object
+  physicalType: table
+  physicalName: data/mediciones_calidad_aire.csv
+  properties:
+  - name: registro_id
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Identificador determinista estable de la medición reconciliada.
+  - name: fecha_hora_registro
+    logicalType: timestamp
+    physicalType: TIMESTAMP
+    required: true
+    description: Marca temporal normalizada en formato ISO-8601 UTC.
+  - name: fecha
+    logicalType: date
+    physicalType: DATE
+    required: true
+    description: Fecha calendario del registro (YYYY-MM-DD).
+  - name: anio
+    logicalType: integer
+    physicalType: BIGINT
+    required: true
+    description: Año calendario de la medición.
+  - name: mes
+    logicalType: integer
+    physicalType: BIGINT
+    required: true
+    description: Mes calendario de la medición (1 a 12).
+  - name: hora
+    logicalType: integer
+    physicalType: BIGINT
+    required: false
+    description: Hora UTC del registro (0 a 23) para estaciones horarias; vacío en registros diarios.
+  - name: tiene_hora
+    logicalType: boolean
+    physicalType: BOOLEAN
+    required: true
+    description: Indica si la medición dispone de resolución horaria explícita.
+  - name: frecuencia_medicion
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Cadencia nominal de medición de la estación (horaria o diaria).
+  - name: estacion_id
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Identificador canónico de la estación de monitoreo tras desambiguación.
+  - name: estacion_nombre
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre legible y desambiguado de la estación de monitoreo.
+  - name: lugar_nombre_crudo
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Etiqueta geográfica original recibida desde la fuente primaria.
+  - name: codigo_ine_depto
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código departamental INE-DPA de 2 dígitos con cero inicial (01 a 09).
+  - name: departamento
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre oficial del departamento según datos-bo/ine-dpa.
+  - name: codigo_ine_muni
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código municipal INE-DPA de 6 dígitos (DDPPMM) con cero inicial preservado.
+  - name: ciudad
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre normalizado de la ciudad o municipio monitoreado.
+  - name: latitude
+    logicalType: number
+    physicalType: DOUBLE
+    required: true
+    description: Latitud geográfica WGS84 de la estación en grados decimales.
+  - name: longitude
+    logicalType: number
+    physicalType: DOUBLE
+    required: true
+    description: Longitud geográfica WGS84 de la estación en grados decimales.
+  - name: valor_ica
+    logicalType: number
+    physicalType: DOUBLE
+    required: true
+    description: Valor numérico del Índice de Calidad del Aire (ICA) en el rango (0, 500].
+  - name: nivel_ica_codigo
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código ordinal de categoría sanitaria ICA (1 a 6) conforme a niveles_ica.
+  - name: nivel_ica
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Etiqueta descriptiva de la categoría sanitaria del ICA.
+  - name: fuente_codigo
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Código canónico de la red institucional de monitoreo conforme a redes_monitoreo.
+  - name: fuente
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Nombre institucional normalizado de la red de monitoreo.
+  - name: fuente_cruda
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Etiqueta textual sin modificar proveniente de la fuente original para trazabilidad.
+  - name: observaciones
+    logicalType: string
+    physicalType: VARCHAR
+    required: false
+    description: Notas técnicas u observaciones operativas originales de la estación.
+  - name: calidad_bandera
+    logicalType: string
+    physicalType: VARCHAR
+    required: true
+    description: Bandera de calidad de la medición conforme a banderas_calidad.
+  - name: es_valido
+    logicalType: boolean
+    physicalType: BOOLEAN
+    required: true
+    description: Indicador booleano verdadero únicamente cuando calidad_bandera es valido.

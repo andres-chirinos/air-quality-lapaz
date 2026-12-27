@@ -1,0 +1,253 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "primaryKey": "registro_id",
+  "missingValues": [
+    ""
+  ],
+  "fields": [
+    {
+      "name": "registro_id",
+      "type": "string",
+      "description": "Identificador determinista estable de la medición reconciliada.",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "fecha_hora_registro",
+      "type": "datetime",
+      "description": "Marca temporal normalizada en formato ISO-8601 UTC.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fecha",
+      "type": "date",
+      "description": "Fecha calendario del registro (YYYY-MM-DD).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "anio",
+      "type": "integer",
+      "description": "Año calendario de la medición.",
+      "constraints": {
+        "required": true,
+        "minimum": 2014,
+        "maximum": 2100
+      }
+    },
+    {
+      "name": "mes",
+      "type": "integer",
+      "description": "Mes calendario de la medición (1 a 12).",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 12
+      }
+    },
+    {
+      "name": "hora",
+      "type": "integer",
+      "description": "Hora UTC del registro (0 a 23) para estaciones horarias; vacío en registros diarios.",
+      "constraints": {
+        "required": false,
+        "minimum": 0,
+        "maximum": 23
+      }
+    },
+    {
+      "name": "tiene_hora",
+      "type": "boolean",
+      "description": "Indica si la medición dispone de resolución horaria explícita.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "frecuencia_medicion",
+      "type": "string",
+      "description": "Cadencia nominal de medición de la estación (horaria o diaria).",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "horaria",
+          "diaria"
+        ]
+      }
+    },
+    {
+      "name": "estacion_id",
+      "type": "string",
+      "description": "Identificador canónico de la estación de monitoreo tras desambiguación.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "estacion_nombre",
+      "type": "string",
+      "description": "Nombre legible y desambiguado de la estación de monitoreo.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "lugar_nombre_crudo",
+      "type": "string",
+      "description": "Etiqueta geográfica original recibida desde la fuente primaria.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "codigo_ine_depto",
+      "type": "string",
+      "description": "Código departamental INE-DPA de 2 dígitos con cero inicial (01 a 09).",
+      "constraints": {
+        "required": true,
+        "pattern": "^0[1-9]$"
+      }
+    },
+    {
+      "name": "departamento",
+      "type": "string",
+      "description": "Nombre oficial del departamento según datos-bo/ine-dpa.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "codigo_ine_muni",
+      "type": "string",
+      "description": "Código municipal INE-DPA de 6 dígitos (DDPPMM) con cero inicial preservado.",
+      "constraints": {
+        "required": true,
+        "pattern": "^[0-9]{6}$"
+      }
+    },
+    {
+      "name": "ciudad",
+      "type": "string",
+      "description": "Nombre normalizado de la ciudad o municipio monitoreado.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "latitude",
+      "type": "number",
+      "description": "Latitud geográfica WGS84 de la estación en grados decimales.",
+      "constraints": {
+        "required": true,
+        "minimum": -23.0,
+        "maximum": -9.0
+      }
+    },
+    {
+      "name": "longitude",
+      "type": "number",
+      "description": "Longitud geográfica WGS84 de la estación en grados decimales.",
+      "constraints": {
+        "required": true,
+        "minimum": -70.0,
+        "maximum": -57.0
+      }
+    },
+    {
+      "name": "valor_ica",
+      "type": "number",
+      "description": "Valor numérico del Índice de Calidad del Aire (ICA) en el rango (0, 500].",
+      "constraints": {
+        "required": true,
+        "exclusiveMinimum": 0,
+        "maximum": 500.0
+      }
+    },
+    {
+      "name": "nivel_ica_codigo",
+      "type": "string",
+      "description": "Código ordinal de categoría sanitaria ICA (1 a 6) conforme a niveles_ica.",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    },
+    {
+      "name": "nivel_ica",
+      "type": "string",
+      "description": "Etiqueta descriptiva de la categoría sanitaria del ICA.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fuente_codigo",
+      "type": "string",
+      "description": "Código canónico de la red institucional de monitoreo conforme a redes_monitoreo.",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "gamlp_lapaz",
+          "monica_siarh_mmaya",
+          "monica_potosi"
+        ]
+      }
+    },
+    {
+      "name": "fuente",
+      "type": "string",
+      "description": "Nombre institucional normalizado de la red de monitoreo.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fuente_cruda",
+      "type": "string",
+      "description": "Etiqueta textual sin modificar proveniente de la fuente original para trazabilidad.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "observaciones",
+      "type": "string",
+      "description": "Notas técnicas u observaciones operativas originales de la estación.",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "calidad_bandera",
+      "type": "string",
+      "description": "Bandera de calidad de la medición conforme a banderas_calidad.",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "valido",
+          "registros_insuficientes"
+        ]
+      }
+    },
+    {
+      "name": "es_valido",
+      "type": "boolean",
+      "description": "Indicador booleano verdadero únicamente cuando calidad_bandera es valido.",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

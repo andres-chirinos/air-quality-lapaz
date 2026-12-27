@@ -1,0 +1,56 @@
+---
+import '@fontsource/source-serif-4/400.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '../styles/editorial.css';
+
+import Navbar from '../components/Navbar.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import Footer from '../components/Footer.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  active: 'resumen' | 'territorio' | 'estaciones' | 'datos';
+}
+
+const { title, description, active } = Astro.props;
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%234F7A65' stroke='%23315443' stroke-width='1.5'/%3E%3C/svg%3E"
+    />
+    <title>{title} · Aire Bolivia</title>
+  </head>
+  <body data-base={base}>
+    <a class="skip-link" href="#contenido-principal">Ir al contenido</a>
+    <Navbar active={active} />
+
+    <main id="contenido-principal" class="site-main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <Footer />
+    <SearchDialog />
+
+    <script>
+      import { initShell } from '../scripts/ui';
+      initShell();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,419 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import IcaLegend from '../components/IcaLegend.astro';
+---
+
+<EditorialLayout
+  title="Estaciones"
+  description="Series temporales, ciclo horario y estacionalidad mensual por estación oficial de monitoreo en Bolivia."
+  active="estaciones"
+>
+  <header class="page-header">
+    <div class="page-header-text">
+      <span class="eyebrow" id="est-eyebrow">Puntos de monitoreo · 16 estaciones</span>
+      <h1 class="page-title">Estaciones</h1>
+      <p class="page-subtitle">
+        Explore la serie histórica, el comportamiento horario y la estacionalidad mensual de cada punto oficial de medición.
+      </p>
+    </div>
+    <div class="source-pill">
+      <strong>Estación:</strong>
+      <span id="est-active-pill">Cargando...</span>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="h2-seleccion" style="margin-block-end: 1.25rem;">
+    <div class="card-header">
+      <h2 id="h2-seleccion" class="card-title">Selección</h2>
+      <span class="card-subtitle">Filtre por ciudad o red para localizar una estación específica</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-end;">
+      <div class="control-group">
+        <label for="est-city-filter">Ciudad</label>
+        <select id="est-city-filter" class="editorial-select">
+          <option value="">Todas las ciudades (12)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="est-network-filter">Red institucional</label>
+        <select id="est-network-filter" class="editorial-select">
+          <option value="">Todas las redes (3)</option>
+        </select>
+      </div>
+      <div class="control-group" style="flex: 2 1 16rem;">
+        <label for="est-station-select">Estación</label>
+        <select id="est-station-select" class="editorial-select"></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-strip" aria-label="Indicadores de la estación seleccionada">
+    <div class="kpi-cell">
+      <span class="kpi-label">Lecturas válidas</span>
+      <span class="kpi-value" id="est-kpi-registros">—</span>
+      <span class="kpi-meta" id="est-kpi-frecuencia">—</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">ICA promedio</span>
+      <span class="kpi-value" id="est-kpi-promedio">—</span>
+      <span class="kpi-meta" id="est-kpi-nivel">—</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">Percentil 95 / Máximo</span>
+      <span class="kpi-value" id="est-kpi-p95max">—</span>
+      <span class="kpi-meta" id="est-kpi-mediana">—</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">Cobertura temporal</span>
+      <span class="kpi-value" id="est-kpi-periodo">—</span>
+      <span class="kpi-meta" id="est-kpi-fechas">—</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h2-serie" style="margin-block-end: 1.25rem;">
+    <div class="card-header">
+      <h2 id="h2-serie" class="card-title">Serie</h2>
+      <div id="est-metric-control" style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.8125rem;"></div>
+    </div>
+    <figure class="chart-figure">
+      <div id="est-series-chart" class="chart-host"></div>
+      <figcaption class="chart-caption">
+        Puntos diarios coloreados según nivel del ICA y línea continua de media móvil de siete observaciones.
+      </figcaption>
+      <IcaLegend />
+    </figure>
+  </section>
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="h2-horario">
+      <div class="card-header">
+        <h2 id="h2-horario" class="card-title">Horario</h2>
+        <span class="card-subtitle">Ciclo diario de 00h a 23h</span>
+      </div>
+      <div id="est-diurnal-notice" class="editorial-notice" hidden>
+        <strong>Medición diaria consolidada.</strong> Esta estación reporta un valor diario consolidado; el ciclo horario solo está disponible para estaciones con medición continua.
+      </div>
+      <figure class="chart-figure" id="est-diurnal-figure">
+        <div id="est-diurnal-chart" class="chart-host"></div>
+        <figcaption class="chart-caption">
+          Promedio horario y banda intercuartil (P25–P75) calculados sobre lecturas válidas con hora registrada.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="h2-estacionalidad">
+      <div class="card-header">
+        <h2 id="h2-estacionalidad" class="card-title">Estacionalidad</h2>
+        <span class="card-subtitle">Promedio mensual de enero a diciembre</span>
+      </div>
+      <figure class="chart-figure">
+        <div id="est-seasonality-chart" class="chart-host"></div>
+        <figcaption class="chart-caption">
+          Comportamiento mensual del ICA; en Bolivia los meses secos (agosto a octubre) suelen concentrar mayores episodios.
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h2-ficha">
+    <div class="card-header">
+      <h2 id="h2-ficha" class="card-title">Ficha</h2>
+      <span class="card-subtitle">Características del punto de monitoreo seleccionado</span>
+    </div>
+    <dl class="meta-list" id="est-ficha-list"></dl>
+  </section>
+
+  <script>
+    import { Inputs, mountObservableChart, type ReactiveChartHandle } from '../scripts/ojs';
+    import {
+      renderDiurnalChart,
+      renderSeasonalityChart,
+      renderStationSeriesChart,
+      type DailyPoint,
+      type DiurnalPoint,
+      type SeasonalityPoint,
+    } from '../scripts/charts';
+    import {
+      escapeHtml,
+      fmtDec,
+      fmtInt,
+      normalizeText,
+      renderIcaBadgeHtml,
+      resolveDataUrl,
+      showEditorialError,
+    } from '../scripts/ui';
+
+    interface StationDetail {
+      id: string;
+      nombre: string;
+      ciudad: string;
+      departamento: string;
+      codigo_ine: string;
+      lat: number | null;
+      lon: number | null;
+      red: string;
+      red_corta: string;
+      frecuencia: string;
+      tiene_hora: boolean;
+      distinct_hours: number;
+      fecha_inicio: string;
+      fecha_fin: string;
+      periodo: string;
+      registros: number;
+      ica_promedio: number;
+      ica_mediana: number;
+      ica_p95: number;
+      ica_maximo: number;
+      nivel_codigo: string;
+      nivel: string;
+      serie_diaria: DailyPoint[];
+      ciclo_horario: DiurnalPoint[];
+      estacionalidad: SeasonalityPoint[];
+    }
+
+    interface EstacionesPayload {
+      estaciones: StationDetail[];
+      ciudades: string[];
+      redes: string[];
+    }
+
+    async function initEstaciones() {
+      const res = await fetch(resolveDataUrl('estaciones.json'));
+      if (!res.ok) throw new Error('No se pudo cargar estaciones.json');
+      const data = (await res.json()) as EstacionesPayload;
+
+      const eyebrowEl = document.getElementById('est-eyebrow');
+      const citySelect = document.getElementById('est-city-filter') as HTMLSelectElement | null;
+      const networkSelect = document.getElementById('est-network-filter') as HTMLSelectElement | null;
+      const stationSelect = document.getElementById('est-station-select') as HTMLSelectElement | null;
+
+      if (eyebrowEl) {
+        const nEst = data.estaciones.length;
+        eyebrowEl.textContent = `Puntos de monitoreo · ${fmtInt(nEst)} ${nEst === 1 ? 'estación' : 'estaciones'}`;
+      }
+      const defaultCityOpt = citySelect?.querySelector<HTMLOptionElement>('option[value=""]');
+      if (defaultCityOpt) {
+        defaultCityOpt.textContent = `Todas las ciudades (${fmtInt(data.ciudades.length)})`;
+      }
+      const defaultNetworkOpt = networkSelect?.querySelector<HTMLOptionElement>('option[value=""]');
+      if (defaultNetworkOpt) {
+        defaultNetworkOpt.textContent = `Todas las redes (${fmtInt(data.redes.length)})`;
+      }
+
+      for (const c of data.ciudades) {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        citySelect?.appendChild(opt);
+      }
+
+      for (const r of data.redes) {
+        const opt = document.createElement('option');
+        opt.value = r;
+        opt.textContent = r;
+        networkSelect?.appendChild(opt);
+      }
+
+      // Mount genuine @observablehq/inputs radio control for Serie metric toggle
+      let activeMetric: 'Promedio' | 'Máximo' = 'Promedio';
+      const metricHost = document.getElementById('est-metric-control');
+      if (metricHost) {
+        const metricInput = Inputs.radio(['Promedio', 'Máximo'], {
+          label: 'Métrica diaria',
+          value: 'Promedio',
+        });
+        metricHost.appendChild(metricInput);
+        metricInput.addEventListener('input', () => {
+          activeMetric = metricInput.value === 'Máximo' ? 'Máximo' : 'Promedio';
+          renderStation(currentStation);
+        });
+      }
+
+      // Parse URL params (?estacion=... or ?ciudad=...) with graceful fallback
+      const params = new URLSearchParams(window.location.search);
+      const paramStation = (params.get('estacion') || '').trim();
+      const paramCity = (params.get('ciudad') || '').trim();
+
+      const matchedStation = paramStation
+        ? data.estaciones.find((s) => s.id === paramStation)
+        : undefined;
+
+      let currentStation: StationDetail =
+        matchedStation ||
+        (paramCity
+          ? data.estaciones.find((s) => normalizeText(s.ciudad) === normalizeText(paramCity))
+          : undefined) ||
+        data.estaciones.find((s) => s.tiene_hora) ||
+        data.estaciones[0];
+
+      if (!matchedStation && paramCity && citySelect) {
+        const exactCity = data.ciudades.find((c) => normalizeText(c) === normalizeText(paramCity));
+        if (exactCity) citySelect.value = exactCity;
+      }
+
+      const populateStationOptions = (
+        preferredId?: string,
+        initiator: 'city' | 'network' | 'init' = 'init'
+      ) => {
+        if (!stationSelect) return;
+        let cityVal = citySelect?.value || '';
+        let netVal = networkSelect?.value || '';
+
+        let filtered = data.estaciones.filter(
+          (s) => (!cityVal || s.ciudad === cityVal) && (!netVal || s.red_corta === netVal)
+        );
+        if (filtered.length === 0) {
+          if (initiator === 'city' && networkSelect) {
+            networkSelect.value = '';
+            netVal = '';
+            filtered = data.estaciones.filter((s) => !cityVal || s.ciudad === cityVal);
+          } else if (initiator === 'network' && citySelect) {
+            citySelect.value = '';
+            cityVal = '';
+            filtered = data.estaciones.filter((s) => !netVal || s.red_corta === netVal);
+          }
+          if (filtered.length === 0) {
+            if (citySelect) citySelect.value = '';
+            if (networkSelect) networkSelect.value = '';
+            filtered = data.estaciones;
+          }
+        }
+
+        stationSelect.innerHTML = '';
+        for (const s of filtered) {
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = `${s.nombre} (${s.frecuencia})`;
+          stationSelect.appendChild(opt);
+        }
+
+        const chosen = filtered.find((s) => s.id === preferredId) || filtered[0];
+        stationSelect.value = chosen.id;
+        currentStation = chosen;
+      };
+
+      let seriesHandle: ReactiveChartHandle | null = null;
+      let diurnalHandle: ReactiveChartHandle | null = null;
+      let seasonHandle: ReactiveChartHandle | null = null;
+
+      const updateUrl = (station: StationDetail) => {
+        const url = new URL(window.location.href);
+        url.searchParams.set('estacion', station.id);
+        url.searchParams.delete('ciudad');
+        window.history.replaceState({}, '', url.toString());
+      };
+
+      const renderStation = (st: StationDetail) => {
+        const el = (id: string) => document.getElementById(id);
+
+        if (el('est-active-pill')) el('est-active-pill')!.textContent = st.nombre;
+        if (el('est-kpi-registros')) el('est-kpi-registros')!.textContent = fmtInt(st.registros);
+        if (el('est-kpi-frecuencia')) el('est-kpi-frecuencia')!.textContent = `Frecuencia ${st.frecuencia.toLowerCase()}`;
+        if (el('est-kpi-promedio')) el('est-kpi-promedio')!.textContent = fmtDec(st.ica_promedio);
+        if (el('est-kpi-nivel')) el('est-kpi-nivel')!.innerHTML = renderIcaBadgeHtml(st.nivel_codigo, st.nivel);
+        if (el('est-kpi-p95max')) el('est-kpi-p95max')!.textContent = `${fmtDec(st.ica_p95)} / ${fmtDec(st.ica_maximo)}`;
+        if (el('est-kpi-mediana')) el('est-kpi-mediana')!.textContent = `Mediana: ${fmtDec(st.ica_mediana)}`;
+        if (el('est-kpi-periodo')) el('est-kpi-periodo')!.textContent = st.periodo;
+        if (el('est-kpi-fechas')) el('est-kpi-fechas')!.textContent = `${st.fecha_inicio} al ${st.fecha_fin}`;
+
+        // Serie temporal
+        const seriesHost = el('est-series-chart');
+        const seriesRender = (width: number) => renderStationSeriesChart(st.serie_diaria, activeMetric, width);
+        if (!seriesHandle && seriesHost) {
+          seriesHandle = mountObservableChart(seriesHost, seriesRender);
+        } else {
+          seriesHandle?.update(seriesRender);
+        }
+
+        // Horario (diurnal 24h vs clean editorial notice for daily-only stations)
+        const noticeEl = el('est-diurnal-notice');
+        const diurnalFig = el('est-diurnal-figure');
+        const diurnalHost = el('est-diurnal-chart');
+        const hasHourly = st.tiene_hora && st.ciclo_horario.length > 0;
+
+        if (noticeEl) noticeEl.hidden = hasHourly;
+        if (diurnalFig) diurnalFig.hidden = !hasHourly;
+
+        if (hasHourly && diurnalHost) {
+          const diurnalRender = (width: number) => renderDiurnalChart(st.ciclo_horario, width);
+          if (!diurnalHandle) {
+            diurnalHandle = mountObservableChart(diurnalHost, diurnalRender);
+          } else {
+            diurnalHandle.update(diurnalRender);
+          }
+        }
+
+        // Estacionalidad (12 months Ene-Dic)
+        const seasonHost = el('est-seasonality-chart');
+        const seasonRender = (width: number) => renderSeasonalityChart(st.estacionalidad, width);
+        if (!seasonHandle && seasonHost) {
+          seasonHandle = mountObservableChart(seasonHost, seasonRender);
+        } else {
+          seasonHandle?.update(seasonRender);
+        }
+
+        // Ficha metadata
+        const fichaEl = el('est-ficha-list');
+        if (fichaEl) {
+          const rows: Array<[string, string]> = [
+            ['Nombre oficial', st.nombre],
+            ['Ciudad', st.ciudad],
+            ['Departamento', st.departamento],
+            ['Red institucional', st.red],
+            ['Frecuencia de medición', st.frecuencia],
+            [
+              'Coordenadas geográficas',
+              st.lat != null && st.lon != null && Number.isFinite(st.lat) && Number.isFinite(st.lon)
+                ? `${st.lat.toFixed(4)}°, ${st.lon.toFixed(4)}°`
+                : 'No registradas',
+            ],
+            ['Primera medición válida', st.fecha_inicio],
+            ['Última medición válida', st.fecha_fin],
+          ];
+          fichaEl.innerHTML = rows
+            .map(
+              ([k, v]) => `
+                <div class="meta-item">
+                  <dt>${escapeHtml(k)}</dt>
+                  <dd>${escapeHtml(v)}</dd>
+                </div>
+              `
+            )
+            .join('');
+        }
+      };
+
+      citySelect?.addEventListener('change', () => {
+        populateStationOptions(undefined, 'city');
+        updateUrl(currentStation);
+        renderStation(currentStation);
+      });
+
+      networkSelect?.addEventListener('change', () => {
+        populateStationOptions(undefined, 'network');
+        updateUrl(currentStation);
+        renderStation(currentStation);
+      });
+
+      stationSelect?.addEventListener('change', () => {
+        const found = data.estaciones.find((s) => s.id === stationSelect.value);
+        if (found) {
+          currentStation = found;
+          updateUrl(currentStation);
+          renderStation(currentStation);
+        }
+      });
+
+      populateStationOptions(currentStation.id, 'init');
+      renderStation(currentStation);
+    }
+
+    initEstaciones().catch((err) => {
+      console.error(err);
+      showEditorialError(
+        'No se pudieron cargar los datos de las estaciones. Recargue la página o intente nuevamente más tarde.',
+        { clearLoadingIds: ['est-active-pill'] }
+      );
+    });
+  </script>
+</EditorialLayout>

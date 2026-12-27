@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-27T00:48:22Z",
+  "snapshots": [
+    {
+      "id": "gh_pages_air_quality_consolidated",
+      "kind": "raw_historical",
+      "source_url": "https://github.com/andres-chirinos/air-quality-lapaz/blob/gh-pages/data/consolidated/air_quality_consolidated.csv",
+      "source_ref": "andres-chirinos/air-quality-lapaz@gh-pages:data/consolidated/air_quality_consolidated.csv",
+      "retrieved_at": "2026-12-27T00:48:19Z",
+      "path": "data/raw/gh_pages_air_quality_consolidated.csv",
+      "format": "csv",
+      "row_count": 30284,
+      "byte_size": 3986330,
+      "sha256": "c6ae1c60e69fde332e3650061674b014b10531dfa1009b4ea1939ab5340e2914",
+      "utf8_no_bom": true,
+      "lf_only": true
+    },
+    {
+      "id": "potosi_api_historical_csv",
+      "kind": "raw_live",
+      "source_url": "http://redmonica.potosi.bo/page/simulation/run?zone=all&month=",
+      "source_ref": "redmonica.potosi.bo/page/simulation/run?zone=all&month=",
+      "retrieved_at": "2026-12-27T00:48:21Z",
+      "path": "data/raw/potosi_api_historical.csv",
+      "format": "csv",
+      "row_count": 2551,
+      "byte_size": 393553,
+      "sha256": "5442f9ddf9efb85d2c3d430517f0c5f11b325b3d4d23c518548a957dc4f10a92",
+      "utf8_no_bom": true,
+      "lf_only": true
+    },
+    {
+      "id": "potosi_api_historical_parquet",
+      "kind": "raw_live",
+      "source_url": "http://redmonica.potosi.bo/page/simulation/run?zone=all&month=",
+      "source_ref": "redmonica.potosi.bo/page/simulation/run?zone=all&month=",
+      "retrieved_at": "2026-12-27T00:48:21Z",
+      "path": "data/raw/potosi_api_historical.parquet",
+      "format": "parquet",
+      "row_count": 2551,
+      "byte_size": 36390,
+      "sha256": "c29225b29da7f59dcdf5097436acf7667bee6b02ba160a00918ebc64288d785a"
+    },
+    {
+      "id": "ine_dpa_departamentos",
+      "kind": "reference_ine_dpa",
+      "source_url": "https://github.com/andres-chirinos/datos-bo/blob/main/knowledge/bundles/ine-dpa/departamentos.csv",
+      "source_ref": "andres-chirinos/datos-bo@main:knowledge/bundles/ine-dpa/departamentos.csv",
+      "retrieved_at": "2026-12-27T00:48:22Z",
+      "path": "data/reference/ine_dpa/departamentos.csv",
+      "format": "csv",
+      "row_count": 9,
+      "byte_size": 582,
+      "sha256": "8016640f22b7396859141910e6c6bf628e71185b6300d22644b6c6445d4f7eb6",
+      "utf8_no_bom": true,
+      "lf_only": true
+    },
+    {
+      "id": "ine_dpa_municipios",
+      "kind": "reference_ine_dpa",
+      "source_url": "https://github.com/andres-chirinos/datos-bo/blob/main/knowledge/bundles/ine-dpa/municipios.csv",
+      "source_ref": "andres-chirinos/datos-bo@main:knowledge/bundles/ine-dpa/municipios.csv",
+      "retrieved_at": "2026-12-27T00:48:22Z",
+      "path": "data/reference/ine_dpa/municipios.csv",
+      "format": "csv",
+      "row_count": 343,
+      "byte_size": 16522,
+      "sha256": "3c3ed0ee6466ec8b2110f1ea8359330a65b929ee8f9be756c90c4944579d3c7a",
+      "utf8_no_bom": true,
+      "lf_only": true
+    }
+  ]
+}

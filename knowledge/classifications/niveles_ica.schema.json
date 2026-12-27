@@ -1,0 +1,98 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "primaryKey": "code",
+  "missingValues": [
+    ""
+  ],
+  "fields": [
+    {
+      "name": "code",
+      "type": "string",
+      "description": "Código ordinal de nivel ICA (1 a 6).",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Nombre oficial de la categoría sanitaria ICA.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "parent_code",
+      "type": "string",
+      "description": "Código padre jerárquico (vacío en clasificación plana).",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "valid_from",
+      "type": "date",
+      "description": "Inicio de vigencia de la categoría (intervalo semiabierto).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valid_to",
+      "type": "date",
+      "description": "Fin exclusivo de vigencia (vacío si vigente).",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "ica_min",
+      "type": "integer",
+      "description": "Límite inferior de la banda ICA.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "ica_max",
+      "type": "integer",
+      "description": "Límite superior inclusivo de la banda ICA.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "color_hex",
+      "type": "string",
+      "description": "Color principal mate editorial en formato hexadecimal.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "color_soft_hex",
+      "type": "string",
+      "description": "Color de fondo suave editorial en formato hexadecimal.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "color_ink_hex",
+      "type": "string",
+      "description": "Color de texto de alto contraste editorial en formato hexadecimal.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "description": "Interpretación sanitaria y guía preventiva resumida.",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

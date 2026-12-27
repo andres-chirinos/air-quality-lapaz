@@ -1,0 +1,86 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "primaryKey": "code",
+  "missingValues": [
+    ""
+  ],
+  "fields": [
+    {
+      "name": "code",
+      "type": "string",
+      "description": "Código canónico de la red institucional de monitoreo de calidad del aire.",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Nombre institucional normalizado de la red.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "parent_code",
+      "type": "string",
+      "description": "Código padre jerárquico (vacío).",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "frecuencia_medicion",
+      "type": "string",
+      "description": "Cadencia nominal de reporte (horaria o diaria).",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "horaria",
+          "diaria"
+        ]
+      }
+    },
+    {
+      "name": "institucion",
+      "type": "string",
+      "description": "Entidad pública o académica responsable de la red.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "portal_uri",
+      "type": "string",
+      "description": "URL oficial del portal institucional de origen.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valid_from",
+      "type": "date",
+      "description": "Inicio de vigencia operativa en el paquete.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valid_to",
+      "type": "date",
+      "description": "Fin exclusivo de vigencia (vacío si vigente).",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "description": "Cobertura geográfica y notas metodológicas de la red.",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

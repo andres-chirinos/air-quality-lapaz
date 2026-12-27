@@ -1,0 +1,34 @@
+$schema: https://datapackage.org/profiles/2.0/datapackage.json
+name: calidad-aire-bo-crosswalks
+title: Tablas de correspondencia XKOS de Calidad del Aire en Bolivia
+description: Correspondencias reproducibles hacia datos-bo/ine-dpa (departamentos y municipios) y redes
+  institucionales.
+licenses:
+- name: CC-BY-4.0
+  path: https://creativecommons.org/licenses/by/4.0/
+  title: Creative Commons Attribution 4.0 International
+resources:
+- name: departamentos_a_ine_dpa
+  path: data/departamentos_a_ine_dpa.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 1461
+  hash: sha256:d08a95cbba3bb73db881d4738ea1524c4a6e1fb89227098e37916c94a4b3a74c
+  schema: departamentos_a_ine_dpa.schema.json
+- name: municipios_a_ine_dpa
+  path: data/municipios_a_ine_dpa.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 2608
+  hash: sha256:bbe7b2d2dcb7581d40a7035d3d78dea71c75a484041d50fb36669c05651b3470
+  schema: municipios_a_ine_dpa.schema.json
+- name: fuentes_crudas_a_redes
+  path: data/fuentes_crudas_a_redes.csv
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 1287
+  hash: sha256:ae0d7e8d6d8a9e08cd8d137233c78b3e97fe9b34422a7617709949f00c1eefb3
+  schema: fuentes_crudas_a_redes.schema.json

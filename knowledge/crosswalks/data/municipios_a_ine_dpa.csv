@@ -1,0 +1,15 @@
+source_code,target_code,valid_from,valid_to,cardinality,rule_ref,target_label,notes
+COBIJA,090101,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Cobija,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 090101 (Cobija).
+COCHABAMBA,030101,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Cochabamba,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 030101 (Cochabamba).
+EL ALTO,020105,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,El Alto,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 020105 (El Alto).
+LA PAZ,020101,2014-01-01,,1:1,/rules/desambiguacion_estaciones_lapaz.md,Nuestra Señora de La Paz,Tres estaciones en La Paz comparten esta etiqueta cruda; se desambiguan por coordenadas y red hacia el municipio 020101.
+ORURO,040101,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Oruro,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 040101 (Oruro).
+POTOSI,050101,2014-01-01,,N:1,/rules/validacion_ica_y_cuarentena.md,Potosí,Múltiples estaciones y etiquetas crudas convergen al municipio INE-DPA 050101 (Potosí).
+POTOSI - NORMAL EDUARDO AVAROA,050101,2014-01-01,,N:1,/rules/validacion_ica_y_cuarentena.md,Potosí,Múltiples estaciones y etiquetas crudas convergen al municipio INE-DPA 050101 (Potosí).
+POTOSI - UNIVERSIDAD AUTONOMA TOMAS FRIAS,050101,2014-01-01,,N:1,/rules/validacion_ica_y_cuarentena.md,Potosí,Múltiples estaciones y etiquetas crudas convergen al municipio INE-DPA 050101 (Potosí).
+QUILLACOLLO,030901,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Quillacollo,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 030901 (Quillacollo).
+SACABA,031001,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Sacaba,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 031001 (Sacaba).
+SANTA CRUZ,070101,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Santa Cruz de la Sierra,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 070101 (Santa Cruz de la Sierra).
+SUCRE,010101,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Sucre,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 010101 (Sucre).
+TARIJA,060101,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Tarija,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 060101 (Tarija).
+TRINIDAD,080101,2014-01-01,,1:1,/rules/validacion_ica_y_cuarentena.md,Trinidad,Correspondencia directa de etiqueta de monitoreo hacia el municipio INE-DPA 080101 (Trinidad).

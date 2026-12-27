@@ -100,7 +100,7 @@ def save_dataframe(df, base_filename, data_dir, execution_id, output_formats):
         filepath = os.path.join(data_dir, filename)
 
         if fmt == 'csv':
-            df.to_csv(filepath, index=False, encoding='utf-8')
+            df.to_csv(filepath, index=False, encoding='utf-8', lineterminator='\n')
         elif fmt == 'parquet':
             df.columns = df.columns.astype(str)
             df.to_parquet(filepath, index=False)
@@ -129,7 +129,8 @@ def process_historical_endpoints(base_filename, data_dir, execution_id, output_f
         if not muni_id:
             continue
 
-        for year in range(2002, 2026 + 1):
+        current_year = datetime.date.today().year
+        for year in range(2002, current_year + 1):
             year_str = str(year)
             url_yearly = f"{BASE_URL}/ica_yearly/?year={year_str}&municipality_id={muni_id}"
             data_yearly, _ = fetch_data(url_yearly)
@@ -210,7 +211,7 @@ def process_historical_endpoints(base_filename, data_dir, execution_id, output_f
     for date_col in ["fecha_hora_registro", "fecha_hora_calculo", "reading_date"]:
         if date_col in df_raw.columns:
             df_raw[date_col] = pd.to_datetime(
-                df_raw[date_col], errors='coerce')
+                df_raw[date_col], format="mixed", errors='coerce')
             df_raw[date_col] = df_raw[date_col].apply(
                 lambda x: x.isoformat() if pd.notnull(x) else None
             )
