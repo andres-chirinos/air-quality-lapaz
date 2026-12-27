@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-27T01:02:40Z",
+  "sources": [
+    {
+      "path": "data/raw/gh_pages_air_quality_consolidated.csv",
+      "row_count": 30284,
+      "raw_file_row_count": 30284,
+      "superseded_overlap_rows": 0,
+      "sha256": "c6ae1c60e69fde332e3650061674b014b10531dfa1009b4ea1939ab5340e2914"
+    },
+    {
+      "path": "data/raw/potosi_api_historical.parquet",
+      "row_count": 2551,
+      "raw_file_row_count": 2551,
+      "superseded_overlap_rows": 0,
+      "sha256": "c29225b29da7f59dcdf5097436acf7667bee6b02ba160a00918ebc64288d785a"
+    }
+  ],
+  "accounting": {
+    "raw_total": 32835,
+    "processed_total": 32826,
+    "valid_total": 32029,
+    "flagged_insufficient_total": 797,
+    "quarantined_total": 9,
+    "silent_drops": 0,
+    "balanced": true
+  },
+  "repairs": {
+    "fuente_typo_normalized_count": 8716,
+    "lapaz_stations_disambiguated_count": 24391,
+    "overlap_superseded_count": 0,
+    "quarantine_breakdown": {
+      "fecha_invalida_o_nula": 0,
+      "valor_ica_no_numerico": 0,
+      "valor_ica_no_positivo": 4,
+      "valor_ica_mayor_500": 5
+    }
+  },
+  "artifacts": {
+    "mediciones_calidad_aire.csv": {
+      "path": "data/processed/mediciones_calidad_aire.csv",
+      "row_count": 32826,
+      "byte_size": 11444053,
+      "sha256": "34b39c55904e3347342d83cef91c6356bdf1d02c35a000844ce8e6eecf00bfc3",
+      "utf8_no_bom": true,
+      "lf_only": true,
+      "csv_parquet_parity": true
+    },
+    "mediciones_calidad_aire.parquet": {
+      "path": "data/processed/mediciones_calidad_aire.parquet",
+      "row_count": 32826,
+      "byte_size": 1059599,
+      "sha256": "a0dc15a40e8d4221f529dc04a5204b748abf8f88627719046e52a3d915933ee3",
+      "utf8_no_bom": true,
+      "lf_only": true,
+      "csv_parquet_parity": true
+    },
+    "mediciones_cuarentena.csv": {
+      "path": "data/processed/mediciones_cuarentena.csv",
+      "row_count": 9,
+      "byte_size": 3122,
+      "sha256": "640a24c31be5065d5be49dcdd78e68b058dd1fb1a555d4f14014c81a3db9c263",
+      "utf8_no_bom": true,
+      "lf_only": true,
+      "csv_parquet_parity": true
+    },
+    "mediciones_cuarentena.parquet": {
+      "path": "data/processed/mediciones_cuarentena.parquet",
+      "row_count": 9,
+      "byte_size": 11903,
+      "sha256": "199d29be896fda46bb39510e2b41dec5ad67f59eb78d2d5f40352cdf2e8fb4aa",
+      "utf8_no_bom": true,
+      "lf_only": true,
+      "csv_parquet_parity": true
+    },
+    "estaciones_calidad_aire.csv": {
+      "path": "data/processed/estaciones_calidad_aire.csv",
+      "row_count": 16,
+      "byte_size": 4253,
+      "sha256": "d6fb68a8cb722f889ec8eb7b9d8d578d6a3c15404e3a99a3875f11397998e536",
+      "utf8_no_bom": true,
+      "lf_only": true,
+      "csv_parquet_parity": true
+    },
+    "estaciones_calidad_aire.parquet": {
+      "path": "data/processed/estaciones_calidad_aire.parquet",
+      "row_count": 16,
+      "byte_size": 15149,
+      "sha256": "9c6c9747b050a025879b87145a97c0f7575a8c6999f59810a1010889c0c4d7bd",
+      "utf8_no_bom": true,
+      "lf_only": true,
+      "csv_parquet_parity": true
+    },
+    "air_quality_consolidated.csv": {
+      "path": "data/consolidated/air_quality_consolidated.csv",
+      "row_count": 32826,
+      "byte_size": 4671715,
+      "sha256": "916e5f38c2b6c2edb7dbacf86226a7648ed8621eb3f48f3f314800248f1f8599",
+      "utf8_no_bom": true,
+      "lf_only": true,
+      "csv_parquet_parity": true
+    },
+    "air_quality_consolidated.parquet": {
+      "path": "data/consolidated/air_quality_consolidated.parquet",
+      "row_count": 32826,
+      "byte_size": 349283,
+      "sha256": "76ab40a6e6d59740ea12a4b00e0424f2b083784bf819bb192b6e4245eed4a24d",
+      "utf8_no_bom": true,
+      "lf_only": true,
+      "csv_parquet_parity": true
+    }
+  }
+}
