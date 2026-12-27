@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "air-quality-bo"
+version = "0.1.0"
+description = "Calidad del Aire en Bolivia (ODKN v0.4 / OKF v0.3) — adquisición, reconciliación sin descartes silenciosos y paquete de conocimiento abierto."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.1.0",
+    "cryptography>=42.0.0",
+    "duckdb>=1.1.0",
+    "geopandas>=1.0.0",
+    "jsonschema>=4.20.0",
+    "kagglehub>=0.3.0",
+    "odkn>=0.5.0",
+    "pandas>=2.2.0",
+    "pyarrow>=18.0.0",
+    "pyyaml>=6.0.0",
+    "requests>=2.31.0",
+    "shapely>=2.0.0",
+    "urllib3>=2.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "playwright>=1.50.0",
+    "pytest>=8.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/air_quality_bo"]
+
+[tool.uv.sources]
+odkn = { git = "https://github.com/andres-chirinos/odkn.git", rev = "a63cb2eff6d21aaf8b63097cb68f103c9e1c7167", subdirectory = "usecases/odkn/python" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
