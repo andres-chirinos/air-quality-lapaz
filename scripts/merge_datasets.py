@@ -1,115 +1,80 @@
 #!/usr/bin/env python3
-import pandas as pd
-import os
-import glob
+"""Air-quality-only dataset merge and zero-silent-drop reconciliation entrypoint.
+
+Uses `air_quality_bo.reconcile` with a strict air-quality filename allowlist
+(`postgres2_*`, `monica_api_*`, `potosi_api_*`, `gh_pages_air_quality_*`) so
+out-of-scope datasets such as `senamhi_*` and `observatorio_san_calixto_*`
+never contaminate air-quality processed tables, quarantine, or Kaggle exports.
+"""
+
+from __future__ import annotations
+
 import logging
+import sys
+from pathlib import Path
+from typing import Any
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SRC_DIR = PROJECT_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from air_quality_bo.reconcile import (  # noqa: E402
+    AIR_QUALITY_ALLOWED_PREFIXES,
+    build_arg_parser,
+    discover_air_quality_files,
+    reconcile_datasets,
+)
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S"
+    datefmt="%Y-%m-%d %H:%M:%S",
 )
 
+__all__ = [
+    "AIR_QUALITY_ALLOWED_PREFIXES",
+    "discover_air_quality_files",
+    "merge_datasets",
+]
 
-def merge_datasets():
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.dirname(script_dir)
-    data_dir = os.path.join(project_root, "data")
 
-    # Archivos a buscar (excluimos archivos que ya sean el resultado del merge)
-    parquet_files = glob.glob(os.path.join(data_dir, "*.parquet"))
-    csv_files = glob.glob(os.path.join(data_dir, "*.csv"))
+def merge_datasets(
+    *,
+    data_dir: Path | None = None,
+    raw_dir: Path | None = None,
+    processed_dir: Path | None = None,
+    consolidated_dir: Path | None = None,
+    reference_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Run zero-silent-drop air quality reconciliation and emit processed + consolidated outputs."""
+    resolved_data = data_dir or (PROJECT_ROOT / "data")
+    resolved_raw = raw_dir or (resolved_data / "raw")
+    resolved_processed = processed_dir or (resolved_data / "processed")
+    resolved_consolidated = consolidated_dir or (resolved_data / "consolidated")
+    resolved_reference = reference_dir or (PROJECT_ROOT / "data" / "reference")
 
-    # Excluir los archivos consolidados si ya existen
-    parquet_files = [f for f in parquet_files if "consolidated" not in f]
-    csv_files = [f for f in csv_files if "consolidated" not in f]
+    return reconcile_datasets(
+        data_dir=resolved_data,
+        raw_dir=resolved_raw,
+        processed_dir=resolved_processed,
+        consolidated_dir=resolved_consolidated,
+        reference_dir=resolved_reference,
+        project_root=PROJECT_ROOT,
+    )
 
-    dataframes = []
 
-    # Leemos todos los parquets
-    for f in parquet_files:
-        try:
-            df = pd.read_parquet(f)
-            dataframes.append(df)
-            logging.info(
-                f"Cargado {os.path.basename(f)} ({len(df)} registros)")
-        except Exception as e:
-            logging.error(f"Error cargando {f}: {e}")
-
-    # Leemos todos los csvs (solo si no hay un parquet equivalente para no duplicar data innecesaria)
-    parquet_basenames = [os.path.splitext(os.path.basename(f))[
-        0] for f in parquet_files]
-    for f in csv_files:
-        basename = os.path.splitext(os.path.basename(f))[0]
-        if basename not in parquet_basenames:
-            try:
-                df = pd.read_csv(f)
-                dataframes.append(df)
-                logging.info(
-                    f"Cargado {os.path.basename(f)} ({len(df)} registros)")
-            except Exception as e:
-                logging.error(f"Error cargando {f}: {e}")
-
-    if not dataframes:
-        logging.warning("No se encontraron archivos de datos para concatenar.")
-        return
-
-    logging.info("Concatenando datos...")
-    consolidated_df = pd.concat(dataframes, ignore_index=True)
-
-    # Aseguramos el orden de las columnas si existen
-    ordered_columns = [
-        "fecha_hora_registro", "lugar_nombre", "latitude", "longitude",
-        "valor_ica", "observaciones", "fuente"
-    ]
-
-    # Filtramos a las que existen y agregamos cualquier otra columna residual al final
-    existing_ordered = [
-        c for c in ordered_columns if c in consolidated_df.columns]
-    residual_columns = []  # [c for c in consolidated_df.columns if c not in existing_ordered]
-    consolidated_df = consolidated_df[existing_ordered + residual_columns]
-
-    # VALIDATION: Remove erroneous records (valor_ica <= 0 or valor_ica > 500)
-    if "valor_ica" in consolidated_df.columns:
-        initial_count = len(consolidated_df)
-        consolidated_df["valor_ica"] = pd.to_numeric(consolidated_df["valor_ica"], errors="coerce")
-        # Keep only valid rows (0 < valor_ica <= 500) and drop rows without valor_ica (NaN)
-        valid_mask = (consolidated_df["valor_ica"] > 0) & (consolidated_df["valor_ica"] <= 500)
-        consolidated_df = consolidated_df[valid_mask]
-        removed_count = initial_count - len(consolidated_df)
-        if removed_count > 0:
-            logging.info(f"Se eliminaron {removed_count} registros erróneos (ICA <= 0 o ICA > 500).")
-
-    # VALIDATION: Remove records with no date
-    if "fecha_hora_registro" in consolidated_df.columns:
-        initial_count = len(consolidated_df)
-        consolidated_df = consolidated_df.dropna(subset=["fecha_hora_registro"])
-        removed_count = initial_count - len(consolidated_df)
-        if removed_count > 0:
-            logging.info(f"Se eliminaron {removed_count} registros erróneos (sin fecha de registro).")
-
-    # Ensure coordinates are numeric to avoid pyarrow ArrowTypeError on mixed types
-    for col in ["latitude", "longitude"]:
-        if col in consolidated_df.columns:
-            consolidated_df[col] = pd.to_numeric(consolidated_df[col], errors="coerce")
-
-    # Opcional: eliminar duplicados si los hubiera
-    # consolidated_df = consolidated_df.drop_duplicates()
-
-    consolidated_dir = os.path.join(data_dir, "consolidated")
-    os.makedirs(consolidated_dir, exist_ok=True)
-    
-    out_parquet = os.path.join(consolidated_dir, "air_quality_consolidated.parquet")
-    out_csv = os.path.join(consolidated_dir, "air_quality_consolidated.csv")
-
-    consolidated_df.to_parquet(out_parquet, index=False)
-    logging.info(
-        f"Guardado consolidado Parquet: {out_parquet} ({len(consolidated_df)} registros totales)")
-
-    consolidated_df.to_csv(out_csv, index=False, encoding="utf-8")
-    logging.info(
-        f"Guardado consolidado CSV: {out_csv} ({len(consolidated_df)} registros totales)")
+def main(argv: list[str] | None = None) -> None:
+    parser = build_arg_parser(PROJECT_ROOT)
+    args = parser.parse_args(argv)
+    merge_datasets(
+        data_dir=args.data_dir,
+        raw_dir=args.raw_dir,
+        processed_dir=args.processed_dir,
+        consolidated_dir=args.consolidated_dir,
+        reference_dir=args.reference_dir,
+    )
 
 
 if __name__ == "__main__":
-    merge_datasets()
+    main()
