@@ -1,0 +1,31 @@
+---
+---
+
+<dialog id="buscar-dialog" class="editorial-dialog" closedby="any" aria-labelledby="buscar-title">
+  <div class="dialog-shell">
+    <div class="dialog-header">
+      <h2 id="buscar-title" class="dialog-title">Buscar</h2>
+      <button
+        type="button"
+        class="btn"
+        command="close"
+        commandfor="buscar-dialog"
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <label class="sr-only" for="buscar-input">Filtrar departamentos, ciudades, estaciones o tablas</label>
+      <input
+        id="buscar-input"
+        type="search"
+        class="editorial-input"
+        placeholder="Escriba un departamento, ciudad o estación..."
+        autocomplete="off"
+      />
+      <p id="buscar-status" class="card-subtitle" role="status" aria-live="polite"></p>
+      <ul id="buscar-results" class="search-results" aria-label="Resultados de búsqueda"></ul>
+    </div>
+  </div>
+</dialog>

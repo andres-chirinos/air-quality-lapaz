@@ -1,0 +1,720 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+---
+
+<EditorialLayout
+  title="Datos"
+  description="Descargas directas en formato CSV y Parquet y explorador tabular filtrable de calidad del aire en Bolivia."
+  active="datos"
+>
+  <header class="page-header">
+    <div class="page-header-text">
+      <span class="eyebrow">Datos abiertos · Bolivia</span>
+      <h1 class="page-title">Datos</h1>
+      <p class="page-subtitle">
+        Descargue los conjuntos completos en formato CSV o Parquet y consulte los registros válidos en la tabla interactiva.
+      </p>
+    </div>
+    <div class="source-pill">
+      <strong>Cobertura:</strong>
+      <span id="datos-period-pill">Cargando...</span>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="h2-descargas" style="margin-block-end: 1.25rem;">
+    <div class="card-header">
+      <h2 id="h2-descargas" class="card-title">Descargas</h2>
+      <span class="card-subtitle">Archivos completos en formato tabular abierto (CSV y Parquet)</span>
+    </div>
+    <div id="datos-downloads" class="downloads-grid" aria-label="Descargas disponibles"></div>
+  </section>
+
+  <section class="card" id="datos-tabs-root" aria-labelledby="h2-datos-tabla" style="margin-block-end: 1.25rem;">
+    <div class="card-header">
+      <h2 id="h2-datos-tabla" class="card-title">Tabla</h2>
+      <span class="card-subtitle" id="datos-table-summary">Explorador de registros válidos</span>
+    </div>
+
+    <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Conjuntos temáticos">
+      <button
+        type="button"
+        id="tab-mediciones"
+        role="tab"
+        data-tab="mediciones"
+        aria-selected="true"
+        focusgroupstart
+      >
+        Mediciones
+      </button>
+      <button
+        type="button"
+        id="tab-estaciones"
+        role="tab"
+        data-tab="estaciones"
+        aria-selected="false"
+      >
+        Estaciones
+      </button>
+      <button
+        type="button"
+        id="tab-departamentos"
+        role="tab"
+        data-tab="departamentos"
+        aria-selected="false"
+      >
+        Departamentos
+      </button>
+    </div>
+
+    <div id="datos-sort-status" class="sr-only" role="status" aria-live="polite"></div>
+
+    <!-- Tab 1: Mediciones (32,029 valid rows, paginated 50/page) -->
+    <div role="tabpanel" aria-labelledby="tab-mediciones">
+      <div class="tabpanel-inner">
+        <div class="controls-bar" style="margin-block-end: 0.875rem;">
+          <div class="control-group" style="flex: 2 1 14rem;">
+            <label for="med-search">Buscar texto</label>
+            <input
+              id="med-search"
+              type="search"
+              class="editorial-input"
+              placeholder="Estación, ciudad, fecha..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="control-group">
+            <label for="med-depto">Departamento</label>
+            <select id="med-depto" class="editorial-select">
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="med-nivel">Nivel ICA</label>
+            <select id="med-nivel" class="editorial-select">
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="med-red">Red</label>
+            <select id="med-red" class="editorial-select">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <button type="button" id="med-clear" class="btn">Limpiar</button>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-mediciones">
+          <table id="tabla-mediciones" class="editorial-table">
+            <caption id="cap-mediciones">Mediciones válidas de calidad del aire en Bolivia</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-key="fecha" data-type="text" aria-sort="descending">
+                  <button type="button" commandfor="tabla-mediciones" command="--sort" aria-description="Ordenable">
+                    <span>Fecha</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-key="departamento" data-type="text">
+                  <button type="button" commandfor="tabla-mediciones" command="--sort" aria-description="Ordenable">
+                    <span>Departamento</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-key="ciudad" data-type="text">
+                  <button type="button" commandfor="tabla-mediciones" command="--sort" aria-description="Ordenable">
+                    <span>Ciudad</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-key="estacion" data-type="text">
+                  <button type="button" commandfor="tabla-mediciones" command="--sort" aria-description="Ordenable">
+                    <span>Estación</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-key="ica" data-type="number">
+                  <button type="button" commandfor="tabla-mediciones" command="--sort" aria-description="Ordenable">
+                    <span>ICA</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-key="nivel" data-type="number">
+                  <button type="button" commandfor="tabla-mediciones" command="--sort" aria-description="Ordenable">
+                    <span>Nivel</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-key="red" data-type="text">
+                  <button type="button" commandfor="tabla-mediciones" command="--sort" aria-description="Ordenable">
+                    <span>Red</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tbody-mediciones"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <span id="med-page-info" role="status" aria-live="polite">Cargando mediciones...</span>
+          <div class="pagination-actions">
+            <button type="button" id="med-prev" class="btn" disabled>Anterior</button>
+            <button type="button" id="med-next" class="btn" disabled>Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Estaciones (16 rows) -->
+    <div role="tabpanel" aria-labelledby="tab-estaciones" hidden="until-found">
+      <div class="tabpanel-inner">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-datos-estaciones">
+          <table id="tabla-datos-estaciones" class="editorial-table">
+            <caption id="cap-datos-estaciones">Catálogo de estaciones oficiales con métricas válidas</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-datos-estaciones" command="--sort" aria-description="Ordenable">
+                    <span>Estación</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-datos-estaciones" command="--sort" aria-description="Ordenable">
+                    <span>Ciudad</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-datos-estaciones" command="--sort" aria-description="Ordenable">
+                    <span>Departamento</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-datos-estaciones" command="--sort" aria-description="Ordenable">
+                    <span>Red</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-datos-estaciones" command="--sort" aria-description="Ordenable">
+                    <span>Frecuencia</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-datos-estaciones" command="--sort" aria-description="Ordenable">
+                    <span>Registros</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-datos-estaciones" command="--sort" aria-description="Ordenable">
+                    <span>Promedio</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="number">
+                  <button type="button" commandfor="tabla-datos-estaciones" command="--sort" aria-description="Ordenable">
+                    <span>Nivel</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tbody-datos-estaciones"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Departamentos (9 rows) -->
+    <div role="tabpanel" aria-labelledby="tab-departamentos" hidden="until-found">
+      <div class="tabpanel-inner">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-datos-deptos">
+          <table id="tabla-datos-deptos" class="editorial-table">
+            <caption id="cap-datos-deptos">Resumen departamental de calidad del aire</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-datos-deptos" command="--sort" aria-description="Ordenable">
+                    <span>Departamento</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-datos-deptos" command="--sort" aria-description="Ordenable">
+                    <span>Ciudades</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-datos-deptos" command="--sort" aria-description="Ordenable">
+                    <span>Estaciones</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-datos-deptos" command="--sort" aria-description="Ordenable">
+                    <span>Registros</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-datos-deptos" command="--sort" aria-description="Ordenable">
+                    <span>Promedio</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-datos-deptos" command="--sort" aria-description="Ordenable">
+                    <span>Máximo</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="number">
+                  <button type="button" commandfor="tabla-datos-deptos" command="--sort" aria-description="Ordenable">
+                    <span>Nivel</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-datos-deptos" command="--sort" aria-description="Ordenable">
+                    <span>Periodo</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tbody-datos-deptos"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h2-notas">
+    <div class="card-header">
+      <h2 id="h2-notas" class="card-title">Notas</h2>
+      <span class="card-subtitle">Criterios de publicación y lectura</span>
+    </div>
+    <p style="font-size: 0.9375rem; color: var(--ink-muted); max-inline-size: 76ch;">
+      La tabla interactiva presenta por defecto únicamente las mediciones válidas del Índice de Calidad del Aire (ICA).
+      Los archivos descargables en formato CSV y Parquet conservan el registro histórico íntegro, incluyendo observaciones originales,
+      indicadores de validez y coordenadas geográficas de cada estación oficial.
+    </p>
+  </section>
+
+  <script>
+    import {
+      bindSortableTable,
+      escapeHtml,
+      fmtDec,
+      fmtInt,
+      initTabs,
+      normalizeText,
+      renderIcaBadgeHtml,
+      resolveDataUrl,
+      resolveUrl,
+      showEditorialError,
+    } from '../scripts/ui';
+
+    interface DownloadLink {
+      href: string;
+      download_name: string;
+      tamano_bytes: number;
+      tamano_legible: string;
+    }
+
+    interface DatosIndexPayload {
+      totales: {
+        mediciones_validas: number;
+        mediciones_completas: number;
+        estaciones: number;
+        departamentos: number;
+        periodo: string;
+      };
+      filtros: {
+        departamentos: string[];
+        niveles: Array<{ codigo: string; etiqueta: string; rango: string }>;
+        redes: string[];
+      };
+      descargas: Array<{
+        titulo: string;
+        descripcion: string;
+        registros: number;
+        columnas: number;
+        csv: DownloadLink;
+        parquet: DownloadLink;
+      }>;
+    }
+
+    interface CompactMeasurements {
+      departamentos: string[];
+      ciudades: string[];
+      estaciones: string[];
+      redes: string[];
+      niveles: string[];
+      filas: Array<[string, number, number, number, number, number, number]>;
+    }
+
+    interface StationRow {
+      id: string;
+      estacion: string;
+      ciudad: string;
+      departamento: string;
+      red: string;
+      frecuencia: string;
+      registros: number;
+      ica_promedio: number;
+      ica_maximo: number;
+      nivel_codigo: string;
+      nivel: string;
+      periodo: string;
+    }
+
+    interface DeptRow {
+      codigo_ine: string;
+      departamento: string;
+      ciudades: number;
+      estaciones: number;
+      registros: number;
+      ica_promedio: number;
+      ica_maximo: number;
+      nivel_codigo: string;
+      nivel: string;
+      periodo: string;
+    }
+
+    const PAGE_SIZE = 50;
+    const collator = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
+
+    async function initDatos() {
+      const [idxRes, medRes, estRes, depRes] = await Promise.all([
+        fetch(resolveDataUrl('datos-index.json')),
+        fetch(resolveDataUrl('mediciones_validas.json')),
+        fetch(resolveDataUrl('estaciones_tabla.json')),
+        fetch(resolveDataUrl('departamentos_tabla.json')),
+      ]);
+
+      if (!idxRes.ok || !medRes.ok || !estRes.ok || !depRes.ok) {
+        throw new Error('No se pudieron cargar los datos de la vista tabular');
+      }
+
+      const indexData = (await idxRes.json()) as DatosIndexPayload;
+      const medData = (await medRes.json()) as CompactMeasurements;
+      const estRows = (await estRes.json()) as StationRow[];
+      const depRows = (await depRes.json()) as DeptRow[];
+
+      const periodPill = document.getElementById('datos-period-pill');
+      if (periodPill) {
+        periodPill.textContent = `${fmtInt(indexData.totales.mediciones_validas)} lecturas válidas (${indexData.totales.periodo})`;
+      }
+
+      // Render download cards
+      const downloadsEl = document.getElementById('datos-downloads');
+      if (downloadsEl) {
+        downloadsEl.innerHTML = indexData.descargas
+          .map(
+            (d) => `
+              <article class="download-item">
+                <div>
+                  <div class="download-title">${escapeHtml(d.titulo)}</div>
+                  <p class="download-desc">${escapeHtml(d.descripcion)}</p>
+                  <p class="download-meta">${fmtInt(d.registros)} filas completas · ${fmtInt(d.columnas)} columnas</p>
+                </div>
+                <div class="download-actions">
+                  <a
+                    class="btn btn-primary"
+                    href="${escapeHtml(resolveUrl(d.csv.href))}"
+                    download="${escapeHtml(d.csv.download_name)}"
+                    data-download-format="csv"
+                  >
+                    Descargar CSV (${escapeHtml(d.csv.tamano_legible)})
+                  </a>
+                  <a
+                    class="btn"
+                    href="${escapeHtml(resolveUrl(d.parquet.href))}"
+                    download="${escapeHtml(d.parquet.download_name)}"
+                    data-download-format="parquet"
+                  >
+                    Descargar Parquet (${escapeHtml(d.parquet.tamano_legible)})
+                  </a>
+                </div>
+              </article>
+            `
+          )
+          .join('');
+      }
+
+      // Populate Mediciones filter dropdowns
+      const searchInput = document.getElementById('med-search') as HTMLInputElement | null;
+      const deptoSel = document.getElementById('med-depto') as HTMLSelectElement | null;
+      const nivelSel = document.getElementById('med-nivel') as HTMLSelectElement | null;
+      const redSel = document.getElementById('med-red') as HTMLSelectElement | null;
+      const clearBtn = document.getElementById('med-clear') as HTMLButtonElement | null;
+      const prevBtn = document.getElementById('med-prev') as HTMLButtonElement | null;
+      const nextBtn = document.getElementById('med-next') as HTMLButtonElement | null;
+      const pageInfo = document.getElementById('med-page-info');
+      const tbodyMed = document.getElementById('tbody-mediciones');
+      const tableSummary = document.getElementById('datos-table-summary');
+
+      for (const dep of indexData.filtros.departamentos) {
+        const opt = document.createElement('option');
+        opt.value = dep;
+        opt.textContent = dep;
+        deptoSel?.appendChild(opt);
+      }
+
+      for (const niv of indexData.filtros.niveles) {
+        const opt = document.createElement('option');
+        opt.value = niv.etiqueta;
+        opt.textContent = `${niv.etiqueta} (${niv.rango})`;
+        nivelSel?.appendChild(opt);
+      }
+
+      for (const red of indexData.filtros.redes) {
+        const opt = document.createElement('option');
+        opt.value = red;
+        opt.textContent = red;
+        redSel?.appendChild(opt);
+      }
+
+      // Precompute normalized search strings for fast filtering across 32,029 rows
+      const normDep = medData.departamentos.map(normalizeText);
+      const normCiu = medData.ciudades.map(normalizeText);
+      const normEst = medData.estaciones.map(normalizeText);
+      const normRed = medData.redes.map(normalizeText);
+      const normNiv = medData.niveles.map(normalizeText);
+
+      let filteredIndices: number[] = Array.from({ length: medData.filas.length }, (_, i) => i);
+      let currentPage = 1;
+      let activeTab: 'mediciones' | 'estaciones' | 'departamentos' = 'mediciones';
+      let sortKey = 'fecha';
+      let sortDir: 'ascending' | 'descending' = 'descending';
+
+      const applySort = () => {
+        const factor = sortDir === 'ascending' ? 1 : -1;
+        const rows = medData.filas;
+        filteredIndices.sort((ia, ib) => {
+          const a = rows[ia];
+          const b = rows[ib];
+          switch (sortKey) {
+            case 'fecha':
+              return factor * (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+            case 'departamento':
+              return factor * collator.compare(medData.departamentos[a[1]], medData.departamentos[b[1]]);
+            case 'ciudad':
+              return factor * collator.compare(medData.ciudades[a[2]], medData.ciudades[b[2]]);
+            case 'estacion':
+              return factor * collator.compare(medData.estaciones[a[3]], medData.estaciones[b[3]]);
+            case 'ica':
+              return factor * (a[4] - b[4]);
+            case 'nivel':
+              return factor * (a[5] - b[5]);
+            case 'red':
+              return factor * collator.compare(medData.redes[a[6]], medData.redes[b[6]]);
+            default:
+              return 0;
+          }
+        });
+      };
+
+      const renderMedicionesPage = () => {
+        if (!tbodyMed) return;
+        const total = filteredIndices.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const end = Math.min(start + PAGE_SIZE, total);
+        const slice = filteredIndices.slice(start, end);
+
+        if (slice.length === 0) {
+          tbodyMed.innerHTML = `
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 1.5rem; color: var(--ink-muted);">
+                Sin registros para los filtros seleccionados.
+              </td>
+            </tr>
+          `;
+        } else {
+          tbodyMed.innerHTML = slice
+            .map((rowIndex) => {
+              const r = medData.filas[rowIndex];
+              const fecha = r[0];
+              const dep = medData.departamentos[r[1]];
+              const ciu = medData.ciudades[r[2]];
+              const est = medData.estaciones[r[3]];
+              const ica = r[4];
+              const nivIdx = r[5];
+              const nivCode = String(nivIdx + 1);
+              const nivLabel = medData.niveles[nivIdx];
+              const red = medData.redes[r[6]];
+              return `
+                <tr>
+                  <th scope="row">${escapeHtml(fecha)}</th>
+                  <td>${escapeHtml(dep)}</td>
+                  <td>${escapeHtml(ciu)}</td>
+                  <td>${escapeHtml(est)}</td>
+                  <td class="num">${fmtDec(ica)}</td>
+                  <td>${renderIcaBadgeHtml(nivCode, nivLabel)}</td>
+                  <td>${escapeHtml(red)}</td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
+
+        if (pageInfo) {
+          pageInfo.textContent =
+            total === 0
+              ? '0 registros encontrados'
+              : `Mostrando ${fmtInt(start + 1)}–${fmtInt(end)} de ${fmtInt(total)} mediciones válidas (página ${fmtInt(currentPage)} de ${fmtInt(totalPages)})`;
+        }
+        if (tableSummary && activeTab === 'mediciones') {
+          tableSummary.textContent = `${fmtInt(total)} registros coincidentes`;
+        }
+        if (prevBtn) prevBtn.disabled = currentPage <= 1;
+        if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+      };
+
+      const applyFilters = () => {
+        const q = normalizeText((searchInput?.value || '').trim());
+        const depTarget = deptoSel?.value ? medData.departamentos.indexOf(deptoSel.value) : -1;
+        const nivTarget = nivelSel?.value ? medData.niveles.indexOf(nivelSel.value) : -1;
+        const redTarget = redSel?.value ? medData.redes.indexOf(redSel.value) : -1;
+
+        const next: number[] = [];
+        const rows = medData.filas;
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          if (depTarget !== -1 && r[1] !== depTarget) continue;
+          if (nivTarget !== -1 && r[5] !== nivTarget) continue;
+          if (redTarget !== -1 && r[6] !== redTarget) continue;
+          if (q) {
+            const hit =
+              r[0].includes(q) ||
+              normDep[r[1]].includes(q) ||
+              normCiu[r[2]].includes(q) ||
+              normEst[r[3]].includes(q) ||
+              normNiv[r[5]].includes(q) ||
+              normRed[r[6]].includes(q);
+            if (!hit) continue;
+          }
+          next.push(i);
+        }
+
+        filteredIndices = next;
+        currentPage = 1;
+        applySort();
+        renderMedicionesPage();
+      };
+
+      searchInput?.addEventListener('input', applyFilters);
+      deptoSel?.addEventListener('change', applyFilters);
+      nivelSel?.addEventListener('change', applyFilters);
+      redSel?.addEventListener('change', applyFilters);
+
+      clearBtn?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        if (deptoSel) deptoSel.value = '';
+        if (nivelSel) nivelSel.value = '';
+        if (redSel) redSel.value = '';
+        applyFilters();
+      });
+
+      prevBtn?.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderMedicionesPage();
+        }
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        const totalPages = Math.max(1, Math.ceil(filteredIndices.length / PAGE_SIZE));
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderMedicionesPage();
+        }
+      });
+
+      // Populate Tab 2: Estaciones
+      const tbodyEst = document.getElementById('tbody-datos-estaciones');
+      if (tbodyEst) {
+        tbodyEst.innerHTML = estRows
+          .map(
+            (e) => `
+              <tr>
+                <th scope="row" data-value="${escapeHtml(e.estacion)}">
+                  <a class="table-link" href="${escapeHtml(resolveUrl(`estaciones/?estacion=${encodeURIComponent(e.id)}`))}">${escapeHtml(e.estacion)}</a>
+                </th>
+                <td data-value="${escapeHtml(e.ciudad)}">${escapeHtml(e.ciudad)}</td>
+                <td data-value="${escapeHtml(e.departamento)}">${escapeHtml(e.departamento)}</td>
+                <td data-value="${escapeHtml(e.red)}">${escapeHtml(e.red)}</td>
+                <td data-value="${escapeHtml(e.frecuencia)}">${escapeHtml(e.frecuencia)}</td>
+                <td class="num" data-value="${e.registros}">${fmtInt(e.registros)}</td>
+                <td class="num" data-value="${e.ica_promedio}">${fmtDec(e.ica_promedio)}</td>
+                <td data-value="${escapeHtml(e.nivel_codigo)}">${renderIcaBadgeHtml(e.nivel_codigo, e.nivel)}</td>
+              </tr>
+            `
+          )
+          .join('');
+      }
+
+      // Populate Tab 3: Departamentos
+      const tbodyDep = document.getElementById('tbody-datos-deptos');
+      if (tbodyDep) {
+        tbodyDep.innerHTML = depRows
+          .map(
+            (d) => `
+              <tr>
+                <th scope="row" data-value="${escapeHtml(d.departamento)}">
+                  <a class="table-link" href="${escapeHtml(resolveUrl(`territorio/?depto=${encodeURIComponent(d.codigo_ine)}`))}">${escapeHtml(d.departamento)}</a>
+                </th>
+                <td class="num" data-value="${d.ciudades}">${fmtInt(d.ciudades)}</td>
+                <td class="num" data-value="${d.estaciones}">${fmtInt(d.estaciones)}</td>
+                <td class="num" data-value="${d.registros}">${fmtInt(d.registros)}</td>
+                <td class="num" data-value="${d.ica_promedio}">${fmtDec(d.ica_promedio)}</td>
+                <td class="num" data-value="${d.ica_maximo}">${fmtDec(d.ica_maximo)}</td>
+                <td data-value="${escapeHtml(d.nivel_codigo)}">${renderIcaBadgeHtml(d.nivel_codigo, d.nivel)}</td>
+                <td data-value="${escapeHtml(d.periodo)}">${escapeHtml(d.periodo)}</td>
+              </tr>
+            `
+          )
+          .join('');
+      }
+
+      // Bind sortable tables (guarded against double-sort in Chrome 135+)
+      const sortStatus = document.getElementById('datos-sort-status');
+      const tblMed = document.getElementById('tabla-mediciones') as HTMLTableElement | null;
+      const tblEst = document.getElementById('tabla-datos-estaciones') as HTMLTableElement | null;
+      const tblDep = document.getElementById('tabla-datos-deptos') as HTMLTableElement | null;
+
+      if (tblMed) {
+        bindSortableTable(tblMed, sortStatus, (colKey, direction) => {
+          sortKey = colKey || 'fecha';
+          sortDir = direction;
+          currentPage = 1;
+          applySort();
+          renderMedicionesPage();
+        });
+      }
+      if (tblEst) bindSortableTable(tblEst, sortStatus);
+      if (tblDep) bindSortableTable(tblDep, sortStatus);
+
+      renderMedicionesPage();
+
+      // Bind accessible tabs + URL ?tabla= deep-link AFTER initial mediciones render
+      const tabsRoot = document.getElementById('datos-tabs-root');
+      if (tabsRoot) {
+        const tabsApi = initTabs(tabsRoot, (tabKey) => {
+          activeTab =
+            tabKey === 'estaciones' || tabKey === 'departamentos' ? tabKey : 'mediciones';
+          if (tableSummary) {
+            if (activeTab === 'estaciones') {
+              tableSummary.textContent = `${fmtInt(estRows.length)} estaciones oficiales`;
+            } else if (activeTab === 'departamentos') {
+              tableSummary.textContent = `${fmtInt(depRows.length)} departamentos de Bolivia`;
+            } else {
+              tableSummary.textContent = `${fmtInt(filteredIndices.length)} registros coincidentes`;
+            }
+          }
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const tablaParam = (params.get('tabla') || '').toLowerCase();
+        if (tablaParam === 'estaciones' || tablaParam === 'departamentos') {
+          tabsApi.selectTab(tablaParam, false);
+        }
+      }
+    }
+
+    initDatos().catch((err) => {
+      console.error(err);
+      showEditorialError(
+        'No se pudieron cargar las tablas y descargas de datos. Recargue la página o intente nuevamente más tarde.',
+        { clearLoadingIds: ['datos-period-pill', 'med-page-info'] }
+      );
+    });
+  </script>
+</EditorialLayout>

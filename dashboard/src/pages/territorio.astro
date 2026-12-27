@@ -1,0 +1,539 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import IcaLegend from '../components/IcaLegend.astro';
+---
+
+<EditorialLayout
+  title="Territorio"
+  description="Comparación departamental y municipal del Índice de Calidad del Aire en Bolivia."
+  active="territorio"
+>
+  <header class="page-header">
+    <div class="page-header-text">
+      <span class="eyebrow">Cobertura nacional · 9 departamentos</span>
+      <h1 class="page-title">Territorio</h1>
+      <p class="page-subtitle">
+        Explore la distribución del Índice de Calidad del Aire por departamento y ciudad monitoreada.
+      </p>
+    </div>
+    <div class="source-pill">
+      <strong>Ámbito:</strong>
+      <span id="territorio-scope-label">Bolivia (nacional)</span>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="control-group">
+      <label for="depto-select">Departamento</label>
+      <select id="depto-select" class="editorial-select">
+        <option value="">Todos los departamentos (Bolivia)</option>
+      </select>
+    </div>
+    <button type="button" id="depto-reset" class="btn">Ver todo Bolivia</button>
+  </div>
+
+  <section class="kpi-strip" aria-label="Indicadores territoriales">
+    <div class="kpi-cell">
+      <span class="kpi-label">Registros válidos</span>
+      <span class="kpi-value" id="ter-kpi-validos">—</span>
+      <span class="kpi-meta" id="ter-kpi-periodo">—</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">ICA promedio</span>
+      <span class="kpi-value" id="ter-kpi-promedio">—</span>
+      <span class="kpi-meta" id="ter-kpi-nivel">—</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">ICA máximo registrado</span>
+      <span class="kpi-value" id="ter-kpi-maximo">—</span>
+      <span class="kpi-meta" id="ter-kpi-p95">—</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">Red territorial</span>
+      <span class="kpi-value" id="ter-kpi-estaciones">—</span>
+      <span class="kpi-meta" id="ter-kpi-ciudades">—</span>
+    </div>
+  </section>
+
+  <div class="grid-map-split">
+    <section class="card" aria-labelledby="h2-ter-mapa">
+      <div class="card-header">
+        <h2 id="h2-ter-mapa" class="card-title">Mapa</h2>
+        <span class="card-subtitle">Haga clic en un departamento para filtrar</span>
+      </div>
+      <figure class="chart-figure">
+        <div id="ter-map" class="chart-host map-host"></div>
+        <div id="ter-map-status" class="map-status-bar" role="status" aria-live="polite">
+          Mostrando los nueve departamentos de Bolivia.
+        </div>
+        <IcaLegend />
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="h2-ter-comparativa">
+      <div class="card-header">
+        <h2 id="h2-ter-comparativa" class="card-title">Comparativa</h2>
+        <span class="card-subtitle" id="ter-comp-subtitle">Promedio del ICA por departamento</span>
+      </div>
+      <figure class="chart-figure">
+        <div id="ter-comparison" class="chart-host"></div>
+        <figcaption class="chart-caption">
+          Las líneas verticales señalan los umbrales de referencia (50, 100 y 150 ICA).
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="card" id="ter-tabs-root" aria-labelledby="h2-ter-tabla">
+    <div class="card-header">
+      <h2 id="h2-ter-tabla" class="card-title">Tabla</h2>
+      <span class="card-subtitle">Seleccione una columna para ordenar o abra una ciudad en Estaciones</span>
+    </div>
+
+    <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Desagregación territorial">
+      <button
+        type="button"
+        id="tab-departamentos"
+        role="tab"
+        data-tab="departamentos"
+        aria-selected="true"
+        focusgroupstart
+      >
+        Departamentos
+      </button>
+      <button
+        type="button"
+        id="tab-ciudades"
+        role="tab"
+        data-tab="ciudades"
+        aria-selected="false"
+      >
+        Ciudades
+      </button>
+    </div>
+
+    <div id="ter-sort-status" class="sr-only" role="status" aria-live="polite"></div>
+
+    <div role="tabpanel" aria-labelledby="tab-departamentos">
+      <div class="tabpanel-inner">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-deptos">
+          <table id="tabla-departamentos" class="editorial-table">
+            <caption id="cap-deptos">Resumen departamental sobre mediciones válidas</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-departamentos" command="--sort" aria-description="Ordenable">
+                    <span>Departamento</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-departamentos" command="--sort" aria-description="Ordenable">
+                    <span>Ciudades</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-departamentos" command="--sort" aria-description="Ordenable">
+                    <span>Estaciones</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-departamentos" command="--sort" aria-description="Ordenable">
+                    <span>Registros</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-departamentos" command="--sort" aria-description="Ordenable">
+                    <span>Promedio</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-departamentos" command="--sort" aria-description="Ordenable">
+                    <span>Máximo</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="number">
+                  <button type="button" commandfor="tabla-departamentos" command="--sort" aria-description="Ordenable">
+                    <span>Nivel</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-departamentos" command="--sort" aria-description="Ordenable">
+                    <span>Periodo</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tbody-departamentos"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div role="tabpanel" aria-labelledby="tab-ciudades" hidden="until-found">
+      <div class="tabpanel-inner">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-ciudades">
+          <table id="tabla-ciudades" class="editorial-table">
+            <caption id="cap-ciudades">Resumen por ciudad monitoreada sobre mediciones válidas</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-ciudades" command="--sort" aria-description="Ordenable">
+                    <span>Ciudad</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-ciudades" command="--sort" aria-description="Ordenable">
+                    <span>Departamento</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-ciudades" command="--sort" aria-description="Ordenable">
+                    <span>Estaciones</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-ciudades" command="--sort" aria-description="Ordenable">
+                    <span>Registros</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-ciudades" command="--sort" aria-description="Ordenable">
+                    <span>Promedio</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" commandfor="tabla-ciudades" command="--sort" aria-description="Ordenable">
+                    <span>Máximo</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="number">
+                  <button type="button" commandfor="tabla-ciudades" command="--sort" aria-description="Ordenable">
+                    <span>Nivel</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" commandfor="tabla-ciudades" command="--sort" aria-description="Ordenable">
+                    <span>Periodo</span><span class="sort-icon" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tbody-ciudades"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { mountObservableChart, type ReactiveChartHandle } from '../scripts/ojs';
+    import {
+      renderBoliviaMapSvg,
+      renderTerritoryComparisonChart,
+      type DeptAggregate,
+    } from '../scripts/charts';
+    import {
+      bindSortableTable,
+      escapeHtml,
+      fmtDec,
+      fmtInt,
+      initTabs,
+      renderIcaBadgeHtml,
+      resolveDataUrl,
+      resolveUrl,
+      showEditorialError,
+    } from '../scripts/ui';
+
+    interface CityAggregate {
+      ciudad: string;
+      departamento: string;
+      codigo_ine: string;
+      estaciones: number;
+      registros: number;
+      ica_promedio: number;
+      ica_mediana: number;
+      ica_p95: number;
+      ica_maximo: number;
+      nivel_codigo: string;
+      nivel: string;
+      periodo: string;
+    }
+
+    interface TerritorioPayload {
+      nacional: {
+        registros_validos: number;
+        ica_promedio: number;
+        ica_p95: number;
+        ica_maximo: number;
+        nivel_codigo: string;
+        nivel: string;
+        departamentos: number;
+        ciudades: number;
+        estaciones: number;
+        periodo: string;
+      };
+      departamentos: Array<DeptAggregate & { lista_ciudades: string[] }>;
+      ciudades: CityAggregate[];
+    }
+
+    async function initTerritorio() {
+      const res = await fetch(resolveDataUrl('territorio.json'));
+      if (!res.ok) throw new Error('No se pudo cargar territorio.json');
+      const data = (await res.json()) as TerritorioPayload;
+
+      const validCodes = new Set(data.departamentos.map((d) => d.codigo_ine));
+      const params = new URLSearchParams(window.location.search);
+      const rawDepto = (params.get('depto') || '').trim().padStart(2, '0');
+      let selectedDepto: string | null = validCodes.has(rawDepto) ? rawDepto : null;
+      let activeTab: 'departamentos' | 'ciudades' = 'departamentos';
+
+      const deptoSelect = document.getElementById('depto-select') as HTMLSelectElement | null;
+      const deptoReset = document.getElementById('depto-reset') as HTMLButtonElement | null;
+      const scopeLabel = document.getElementById('territorio-scope-label');
+      const mapHost = document.getElementById('ter-map');
+      const mapStatus = document.getElementById('ter-map-status');
+      const compHost = document.getElementById('ter-comparison');
+      const compSubtitle = document.getElementById('ter-comp-subtitle');
+
+      if (deptoSelect) {
+        for (const d of data.departamentos) {
+          const opt = document.createElement('option');
+          opt.value = d.codigo_ine;
+          opt.textContent = `${d.departamento} (ICA ${fmtDec(d.ica_promedio)})`;
+          deptoSelect.appendChild(opt);
+        }
+        deptoSelect.value = selectedDepto || '';
+      }
+
+      let mapHandle: ReactiveChartHandle | null = null;
+      let compHandle: ReactiveChartHandle | null = null;
+      let pendingMapFocus: { code: string; prevEl: Element | null } | null = null;
+
+      if (mapHost) {
+        const mapFocusObserver = new MutationObserver(() => {
+          if (!pendingMapFocus) return;
+          const target = mapHost.querySelector<SVGElement>(
+            `svg path[data-depto="${CSS.escape(pendingMapFocus.code)}"]`
+          );
+          if (target && target !== pendingMapFocus.prevEl) {
+            pendingMapFocus = null;
+            target.focus({ preventScroll: true });
+          }
+        });
+        mapFocusObserver.observe(mapHost, { childList: true, subtree: true });
+      }
+
+      const updateUrl = (code: string | null) => {
+        const url = new URL(window.location.href);
+        if (code) {
+          url.searchParams.set('depto', code);
+        } else {
+          url.searchParams.delete('depto');
+        }
+        window.history.replaceState({}, '', url.toString());
+      };
+
+      const renderKpis = () => {
+        const el = (id: string) => document.getElementById(id);
+        const activeDept = selectedDepto
+          ? data.departamentos.find((d) => d.codigo_ine === selectedDepto) || null
+          : null;
+
+        if (activeDept) {
+          if (scopeLabel) scopeLabel.textContent = activeDept.departamento;
+          if (el('ter-kpi-validos')) el('ter-kpi-validos')!.textContent = fmtInt(activeDept.registros);
+          if (el('ter-kpi-periodo')) el('ter-kpi-periodo')!.textContent = `Periodo ${activeDept.periodo}`;
+          if (el('ter-kpi-promedio')) el('ter-kpi-promedio')!.textContent = fmtDec(activeDept.ica_promedio);
+          if (el('ter-kpi-nivel')) el('ter-kpi-nivel')!.innerHTML = renderIcaBadgeHtml(activeDept.nivel_codigo, activeDept.nivel);
+          if (el('ter-kpi-maximo')) el('ter-kpi-maximo')!.textContent = fmtDec(activeDept.ica_maximo);
+          if (el('ter-kpi-p95')) el('ter-kpi-p95')!.textContent = `Percentil 95: ${fmtDec(activeDept.ica_p95 ?? activeDept.ica_promedio)}`;
+          if (el('ter-kpi-estaciones')) {
+            el('ter-kpi-estaciones')!.textContent = `${activeDept.estaciones} ${activeDept.estaciones === 1 ? 'estación' : 'estaciones'}`;
+          }
+          if (el('ter-kpi-ciudades')) {
+            el('ter-kpi-ciudades')!.textContent = activeDept.lista_ciudades.join(', ');
+          }
+          if (mapStatus) {
+            mapStatus.textContent = `${activeDept.departamento}: ICA promedio ${fmtDec(activeDept.ica_promedio)} (${activeDept.nivel}) · ${fmtInt(activeDept.registros)} registros válidos.`;
+          }
+        } else {
+          const n = data.nacional;
+          if (scopeLabel) scopeLabel.textContent = 'Bolivia (nacional)';
+          if (el('ter-kpi-validos')) el('ter-kpi-validos')!.textContent = fmtInt(n.registros_validos);
+          if (el('ter-kpi-periodo')) el('ter-kpi-periodo')!.textContent = `Periodo ${n.periodo}`;
+          if (el('ter-kpi-promedio')) el('ter-kpi-promedio')!.textContent = fmtDec(n.ica_promedio);
+          if (el('ter-kpi-nivel')) el('ter-kpi-nivel')!.innerHTML = renderIcaBadgeHtml(n.nivel_codigo, n.nivel);
+          if (el('ter-kpi-maximo')) el('ter-kpi-maximo')!.textContent = fmtDec(n.ica_maximo);
+          if (el('ter-kpi-p95')) el('ter-kpi-p95')!.textContent = `Percentil 95: ${fmtDec(n.ica_p95)}`;
+          if (el('ter-kpi-estaciones')) el('ter-kpi-estaciones')!.textContent = `${n.estaciones} estaciones`;
+          if (el('ter-kpi-ciudades')) el('ter-kpi-ciudades')!.textContent = `${n.ciudades} ciudades en ${n.departamentos} departamentos`;
+          if (mapStatus) mapStatus.textContent = 'Mostrando los nueve departamentos de Bolivia.';
+        }
+      };
+
+      const renderTables = () => {
+        document
+          .querySelectorAll('#tabla-departamentos thead th[aria-sort], #tabla-ciudades thead th[aria-sort]')
+          .forEach((th) => th.removeAttribute('aria-sort'));
+
+        const tbodyDeptos = document.getElementById('tbody-departamentos');
+        const tbodyCiudades = document.getElementById('tbody-ciudades');
+
+        const visibleDeptos = selectedDepto
+          ? data.departamentos.filter((d) => d.codigo_ine === selectedDepto)
+          : data.departamentos;
+
+        if (tbodyDeptos) {
+          tbodyDeptos.innerHTML = visibleDeptos
+            .map((d) => {
+              const primaryCity =
+                d.lista_ciudades.find((c) => c === d.departamento) || d.lista_ciudades[0] || d.departamento;
+              return `
+                <tr>
+                  <th scope="row" data-value="${escapeHtml(d.departamento)}">
+                    <a class="table-link" href="${escapeHtml(resolveUrl(`estaciones/?ciudad=${encodeURIComponent(primaryCity)}`))}">${escapeHtml(d.departamento)}</a>
+                  </th>
+                  <td class="num" data-value="${d.ciudades}">${fmtInt(d.ciudades)}</td>
+                  <td class="num" data-value="${d.estaciones}">${fmtInt(d.estaciones)}</td>
+                  <td class="num" data-value="${d.registros}">${fmtInt(d.registros)}</td>
+                  <td class="num" data-value="${d.ica_promedio}">${fmtDec(d.ica_promedio)}</td>
+                  <td class="num" data-value="${d.ica_maximo}">${fmtDec(d.ica_maximo)}</td>
+                  <td data-value="${escapeHtml(d.nivel_codigo)}">${renderIcaBadgeHtml(d.nivel_codigo, d.nivel)}</td>
+                  <td data-value="${escapeHtml(d.periodo)}">${escapeHtml(d.periodo)}</td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
+
+        const visibleCities = selectedDepto
+          ? data.ciudades.filter((c) => c.codigo_ine === selectedDepto)
+          : data.ciudades;
+
+        if (tbodyCiudades) {
+          tbodyCiudades.innerHTML = visibleCities
+            .map(
+              (c) => `
+                <tr>
+                  <th scope="row" data-value="${escapeHtml(c.ciudad)}">
+                    <a class="table-link" href="${escapeHtml(resolveUrl(`estaciones/?ciudad=${encodeURIComponent(c.ciudad)}`))}">${escapeHtml(c.ciudad)}</a>
+                  </th>
+                  <td data-value="${escapeHtml(c.departamento)}">${escapeHtml(c.departamento)}</td>
+                  <td class="num" data-value="${c.estaciones}">${fmtInt(c.estaciones)}</td>
+                  <td class="num" data-value="${c.registros}">${fmtInt(c.registros)}</td>
+                  <td class="num" data-value="${c.ica_promedio}">${fmtDec(c.ica_promedio)}</td>
+                  <td class="num" data-value="${c.ica_maximo}">${fmtDec(c.ica_maximo)}</td>
+                  <td data-value="${escapeHtml(c.nivel_codigo)}">${renderIcaBadgeHtml(c.nivel_codigo, c.nivel)}</td>
+                  <td data-value="${escapeHtml(c.periodo)}">${escapeHtml(c.periodo)}</td>
+                </tr>
+              `
+            )
+            .join('');
+        }
+      };
+
+      const renderComparison = () => {
+        const useCities = activeTab === 'ciudades' || Boolean(selectedDepto);
+        const items = useCities
+          ? (selectedDepto ? data.ciudades.filter((c) => c.codigo_ine === selectedDepto) : data.ciudades).map((c) => ({
+              nombre: c.ciudad,
+              ica_promedio: c.ica_promedio,
+              ica_maximo: c.ica_maximo,
+              nivel_codigo: c.nivel_codigo,
+              nivel: c.nivel,
+              registros: c.registros,
+            }))
+          : data.departamentos.map((d) => ({
+              nombre: d.departamento,
+              ica_promedio: d.ica_promedio,
+              ica_maximo: d.ica_maximo,
+              nivel_codigo: d.nivel_codigo,
+              nivel: d.nivel,
+              registros: d.registros,
+            }));
+
+        if (compSubtitle) {
+          compSubtitle.textContent = useCities
+            ? 'Promedio del ICA por ciudad monitoreada'
+            : 'Promedio del ICA por departamento';
+        }
+
+        const renderFn = (width: number) => renderTerritoryComparisonChart(items, width);
+        if (!compHandle && compHost) {
+          compHandle = mountObservableChart(compHost, renderFn);
+        } else {
+          compHandle?.update(renderFn);
+        }
+      };
+
+      const renderMap = () => {
+        const renderFn = (width: number) =>
+          renderBoliviaMapSvg({
+            width,
+            departments: data.departamentos,
+            selectedDepto,
+            onHover: (txt) => {
+              if (mapStatus) mapStatus.textContent = txt;
+            },
+            onSelectDepto: (code) => {
+              pendingMapFocus = {
+                code,
+                prevEl: mapHost?.querySelector(`svg path[data-depto="${CSS.escape(code)}"]`) ?? null,
+              };
+              setSelectedDepto(selectedDepto === code ? null : code);
+            },
+          });
+        if (!mapHandle && mapHost) {
+          mapHandle = mountObservableChart(mapHost, renderFn);
+        } else {
+          mapHandle?.update(renderFn);
+        }
+      };
+
+      const setSelectedDepto = (code: string | null) => {
+        selectedDepto = code && validCodes.has(code) ? code : null;
+        if (deptoSelect) deptoSelect.value = selectedDepto || '';
+        updateUrl(selectedDepto);
+        renderKpis();
+        renderMap();
+        renderComparison();
+        renderTables();
+      };
+
+      deptoSelect?.addEventListener('change', () => {
+        setSelectedDepto(deptoSelect.value || null);
+      });
+
+      deptoReset?.addEventListener('click', () => {
+        setSelectedDepto(null);
+      });
+
+      const tabsRoot = document.getElementById('ter-tabs-root');
+      if (tabsRoot) {
+        initTabs(tabsRoot, (tabKey) => {
+          activeTab = tabKey === 'ciudades' ? 'ciudades' : 'departamentos';
+          renderComparison();
+        });
+      }
+
+      const sortStatus = document.getElementById('ter-sort-status');
+      const tblDeptos = document.getElementById('tabla-departamentos') as HTMLTableElement | null;
+      const tblCiudades = document.getElementById('tabla-ciudades') as HTMLTableElement | null;
+      if (tblDeptos) bindSortableTable(tblDeptos, sortStatus);
+      if (tblCiudades) bindSortableTable(tblCiudades, sortStatus);
+
+      // Initial render
+      renderKpis();
+      renderMap();
+      renderComparison();
+      renderTables();
+    }
+
+    initTerritorio().catch((err) => {
+      console.error(err);
+      showEditorialError(
+        'No se pudieron cargar los indicadores territoriales. Recargue la página o intente nuevamente más tarde.'
+      );
+    });
+  </script>
+</EditorialLayout>
