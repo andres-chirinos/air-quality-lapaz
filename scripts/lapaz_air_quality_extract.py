@@ -136,21 +136,19 @@ def transform_dataset(data, metadata, fuente, add_metadata=False):
         longitude=lon
     )
 
-    # Cast dates to datetime where possible
+    # Cast dates to datetime where possible (format="mixed" prevents pandas 3 ValueError on mixed fractional seconds)
     for date_col in ["fecha_hora_registro", "fecha_hora_calculo", "_metadata_timestamp"]:
         if date_col in df.columns:
-            df[date_col] = pd.to_datetime(df[date_col])
+            df[date_col] = pd.to_datetime(
+                df[date_col], format="mixed", utc=True, errors="coerce"
+            )
 
     # Fix nulls: if fecha_hora_registro is null, use fecha_hora_calculo as fallback
     if "fecha_hora_registro" in df.columns and "fecha_hora_calculo" in df.columns:
         df["fecha_hora_registro"] = df["fecha_hora_registro"].fillna(
             df["fecha_hora_calculo"])
 
-    # Drop rows that still have no date
-    if "fecha_hora_registro" in df.columns:
-        df = df.dropna(subset=["fecha_hora_registro"])
-
-    # Ensure all dates are exported in strict ISO 8601 format
+    # Ensure all dates are exported in strict ISO 8601 format (nulls are quarantined downstream)
     for date_col in ["fecha_hora_registro", "fecha_hora_calculo", "_metadata_timestamp"]:
         if date_col in df.columns:
             df[date_col] = df[date_col].apply(
@@ -202,7 +200,7 @@ def save_dataframe(df, base_filename, data_dir, execution_id, output_formats):
         filepath = os.path.join(data_dir, filename)
 
         if fmt == 'csv':
-            df.to_csv(filepath, index=False, encoding='utf-8')
+            df.to_csv(filepath, index=False, encoding='utf-8', lineterminator='\n')
         elif fmt == 'parquet':
             df.columns = df.columns.astype(str)
             df.to_parquet(filepath, index=False)

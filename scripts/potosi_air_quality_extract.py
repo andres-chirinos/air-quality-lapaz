@@ -56,9 +56,9 @@ def extract_potosi_data(data_dir, output_formats):
 
     # Estandarización de Columnas
     if "date" in df.columns:
-        # Potosí API devuelve "2014-03-19". Parseamos a UTC.
+        # Potosí API devuelve "2014-03-19". Parseamos a UTC tolerando formatos mixtos o ya con tz.
         df["fecha_hora_registro"] = pd.to_datetime(
-            df["date"], errors="coerce").dt.tz_localize('UTC')
+            df["date"], format="mixed", utc=True, errors="coerce")
     else:
         logging.error("No 'date' column found in response.")
         return
@@ -108,7 +108,7 @@ def extract_potosi_data(data_dir, output_formats):
 
     if "csv" in output_formats:
         csv_path = os.path.join(data_dir, f"{base_filename}.csv")
-        final_df.to_csv(csv_path, index=False)
+        final_df.to_csv(csv_path, index=False, encoding="utf-8", lineterminator="\n")
         logging.info(f"Saved CSV: {csv_path} ({len(final_df)} records)")
 
     if "parquet" in output_formats:
@@ -127,15 +127,20 @@ def extract_potosi_data(data_dir, output_formats):
 def main():
     parser = argparse.ArgumentParser(
         description="Extract air quality data for Potosí.")
+    parser.add_argument("--data-dir", type=str, default=None,
+                        help="Directory to save the extracted data. Defaults to 'data' in project root.")
     parser.add_argument("--format", type=str,
                         default="csv,parquet", help="Output formats")
     args = parser.parse_args()
 
     output_formats = [f.strip().lower() for f in args.format.split(",")]
 
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.dirname(script_dir)
-    data_dir = os.path.join(project_root, "data")
+    if args.data_dir:
+        data_dir = args.data_dir
+    else:
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        project_root = os.path.dirname(script_dir)
+        data_dir = os.path.join(project_root, "data")
     os.makedirs(data_dir, exist_ok=True)
 
     extract_potosi_data(data_dir, output_formats)
